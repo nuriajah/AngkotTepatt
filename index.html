@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AngkotTepat Bandung</title>
+<meta name="description" content="Jadwal keberangkatan angkot terjadwal Terminal Ledeng – Jalan Dr. Setiabudi, Bandung. Prototipe riset UPI.">
+<meta name="theme-color" content="#126746">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, trustworthy public transit service — plain Bahasa Indonesia, calm and clear.
+   IDEA: a terminal departure board and a printed timetable; times hang large, statuses always carry words.
+   PICTURE: original illustration of the proposed Smart Angkot Shelter on Jl. Dr. Setiabudi with an angkot at the bay.
+   COLOUR and TYPE: brand forest green #126746, navy #172B3A, off-white #F7FAF8, golden accent #F4B942; Plus Jakarta Sans.
+   LAYOUT: hero with search visible at once; bands full width; content max 1240px; stacks under 600px. */
+:root{color-scheme:light dark;
+--g:#126746;--gd:#0c4a32;--n:#172B3A;--y:#F4B942;
+--bg:light-dark(#F7FAF8,#0f1c26);--card:light-dark(#ffffff,#172B3A);--ink:light-dark(#172B3A,#eef4f1);--mute:light-dark(#4d5f6b,#a9bac4);
+--line:light-dark(#dbe5df,#2a4253);--soft:light-dark(#e7f2ec,#18352a);--warnbg:light-dark(#fff6dd,#3a2f10);
+--lk:light-dark(#126746,#7fdcb4);--r03:#0E7C66;--r05:#2D5BD3;--r15:#B03A74}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lk)}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:#172B3A;padding:10px 14px;border-radius:10px;z-index:99}.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.proto{background:var(--n);color:#fff;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.proto b{color:var(--y)}
+header.top{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:8px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px;line-height:1.1;margin-right:auto}
+.brand small{display:block;font-weight:600;font-size:12px;color:var(--mute);letter-spacing:.02em}
+.menu{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
+.menu a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.menu a[aria-current=page]{background:var(--soft);color:var(--g)}
+.menu a:hover{background:var(--soft)}
+#menuBtn{display:none}
+@media(max-width:980px){#menuBtn{display:inline-flex}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;padding:8px 12px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 24px #0002}.menu.open{display:flex}.menu a{padding:14px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:14px;border:2px solid transparent;font-family:inherit;font-weight:700;font-size:16px;line-height:1.1;cursor:pointer;text-decoration:none;background:var(--g);color:#fff}
+.btn:hover{background:var(--gd)}
+.btn.y{background:var(--y);color:#172B3A}.btn.y:hover{background:#e3a82f}
+.btn.o{background:transparent;border-color:currentColor;color:var(--lk)}
+.btn.w{background:transparent;border-color:#fff;color:#fff}
+.btn.s{min-height:44px;padding:8px 14px;font-size:15px;border-radius:12px}
+.btn.n{background:var(--n);color:#fff}
+.btn.r{background:#b3261e;color:#fff}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon{width:22px;height:22px;flex:none}
+label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;font-family:inherit;font-size:16px;line-height:1.3;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:3px solid #126746;outline-offset:1px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px);box-shadow:0 2px 10px #172b3a0f}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mute{color:var(--mute)}.small{font-size:14px}
+.note{background:var(--warnbg);border-left:5px solid var(--y);border-radius:12px;padding:12px 14px;font-size:15px;margin:12px 0}
+.note.g{background:var(--soft);border-color:var(--g)}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.y{background:var(--y);color:#172B3A}.tag.n{background:var(--n);color:#fff}
+.rb{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:34px;padding:0 8px;border-radius:9px;color:#fff;font-weight:800;font-size:16px}
+.t{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* hero */
+.hero{background:linear-gradient(160deg,#126746 0%,#0f5a3d 55%,#172B3A 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:#e5f2ec}
+.hero h1{color:#fff}
+.hero .art{border-radius:24px;overflow:hidden;background:#cfe9f0;aspect-ratio:560/400}
+.hero .art svg{display:block;width:100%;height:100%}
+.search{background:var(--card);color:var(--ink);border-radius:22px;padding:18px;box-shadow:0 12px 32px #0004;margin-top:18px}
+.search .f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swap{grid-column:1/-1;justify-self:start}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:3}}
+@media(max-width:420px){.search .f{grid-template-columns:minmax(0,1fr)}}
+/* results & tables */
+.res{display:grid;gap:12px;margin-top:14px}
+.ri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ri .big{font-size:30px;font-weight:800;line-height:1}
+.ri dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 16px;margin:8px 0 0;font-size:14px}
+.ri dt{color:var(--mute);font-weight:600}.ri dd{margin:0 0 4px;font-weight:600}
+@media(max-width:560px){.ri{grid-template-columns:minmax(0,1fr)}.ri .tm{order:-1}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);font-weight:600;font-size:13px}.stack td:empty{display:none}}
+/* status */
+.st{display:inline-block;font-weight:800;font-size:13px;padding:5px 9px;border-radius:8px;white-space:nowrap;border:2px solid currentColor}
+.st-TERJADWAL{color:var(--ink)}.st-MENUNGGU_PENUMPANG{color:#2D5BD3}.st-SIAP_BERANGKAT{color:#0E7C66;background:#0e7c6614}
+.st-MENUNGGU_JALUR_AMAN{color:#8a5a00;background:#f4b94233}.st-TERTUNDA{color:#c2410c;background:#c2410c14}.st-TELAH_BERANGKAT{color:#5b6670}.st-DIBATALKAN{color:#b3261e;background:#b3261e14}
+.unc{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-top:3px;letter-spacing:.01em}
+/* board */
+.board{background:#0b1620;color:#f2f6f4;border-radius:22px;padding:clamp(14px,2.4vw,28px);font-variant-numeric:tabular-nums}
+.board h2{color:var(--y);font-size:clamp(20px,3vw,34px);letter-spacing:.02em}
+.board .clock{font-size:clamp(28px,4vw,48px);font-weight:800;color:#fff}
+.board table{font-size:clamp(15px,1.6vw,22px)}
+.board th{color:#9fb3c0;font-size:clamp(12px,1.2vw,16px);border-color:#24394a}
+.board td{border-color:#24394a}
+.board .st{border-color:currentColor}
+.board .st-TERJADWAL{color:#fff}.board .st-TELAH_BERANGKAT{color:#9fb3c0}.board .st-MENUNGGU_JALUR_AMAN{color:var(--y)}.board .st-TERTUNDA{color:#ff9f6b}.board .st-DIBATALKAN{color:#ff8a80}.board .st-SIAP_BERANGKAT{color:#5fe0b5}.board .st-MENUNGGU_PENUMPANG{color:#9fc0ff}
+.board .unc{color:#9fb3c0}
+.board:fullscreen{border-radius:0;overflow:auto;padding:3vw}
+.cd{font-weight:800;color:var(--y)}
+/* map */
+.fig{position:relative;min-height:440px;background:light-dark(#eaf2ee,#13262f);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.mk{cursor:pointer}.mk:focus{outline:none}.mk:focus circle,.mk:focus rect{stroke:var(--y);stroke-width:5}
+/* shelter */
+.bay{cursor:pointer}.bay:focus{outline:none}.bay:focus rect,.bay.sel rect{stroke:#F4B942;stroke-width:6}
+/* toast */
+#toasts{position:fixed;right:12px;bottom:12px;left:12px;display:grid;justify-items:end;gap:8px;z-index:100;pointer-events:none}
+.toast{pointer-events:auto;background:var(--n);color:#fff;border-left:6px solid var(--y);border-radius:14px;padding:12px 16px;max-width:420px;box-shadow:0 8px 24px #0005;font-size:15px}
+footer{background:var(--n);color:#d5e1e8}
+footer a{color:#fff}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);border-color:var(--g);color:#fff}
+.kpi{font-size:32px;font-weight:800;line-height:1}
+.hidden{display:none!important}
+.qrbox{background:#fff;border-radius:14px;padding:10px;display:inline-block;color:#000}
+.qrbox svg,.qrbox img{display:block;width:160px;height:160px}
+.poster{background:#126746;color:#fff;border-radius:22px;padding:28px;text-align:center;max-width:460px;margin:auto}
+.poster h3{font-size:30px;color:var(--y)}
+.stars{display:flex;gap:6px;flex-wrap:wrap}.stars label{display:flex;align-items:center;gap:6px;font-weight:600;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.hp{position:absolute;left:-5000px}
+body.lowdata .art,body.lowdata .illus{display:none!important}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.45}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+<div class="proto" role="note"><b>Prototipe riset UPI</b> · Semua jadwal di situs ini adalah <b>data demonstrasi</b>, bukan jadwal resmi angkot Bandung.</div>
+<header class="top">
+ <nav class="nav" aria-label="Navigasi utama" style="position:relative">
+  <a class="brand" href="#beranda" aria-label="AngkotTepat Bandung, ke Beranda">
+   <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#126746"/><path d="M6 38 C16 38 14 30 24 30 S34 22 42 22" fill="none" stroke="#F4B942" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><rect x="8" y="12" width="26" height="15" rx="4" fill="#fff"/><rect x="11" y="15" width="6" height="5" rx="1.5" fill="#172B3A"/><rect x="19" y="15" width="6" height="5" rx="1.5" fill="#172B3A"/><circle cx="34" cy="26" r="8" fill="#F4B942" stroke="#fff" stroke-width="2"/><path d="M34 21.5V26l3 2" stroke="#172B3A" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="14" cy="28" r="3" fill="#172B3A"/></svg>
+   <span>ANGKOTTEPAT<small>BANDUNG</small></span>
+  </a>
+  <button id="menuBtn" class="btn s o" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="menu" id="menu">
+   <li><a href="#beranda">Beranda</a></li><li><a href="#jadwal">Jadwal Angkot</a></li><li><a href="#peta">Peta Trayek</a></li><li><a href="#halte">Lokasi Halte</a></li><li><a href="#info">Informasi Perjalanan</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#bantuan">Bantuan</a></li>
+  </ul>
+ </nav>
+</header>
+<main id="main" tabindex="-1"></main>
+<footer class="band">
+ <div class="wrap cols">
+  <div><b style="font-size:20px;color:#fff">ANGKOTTEPAT — BANDUNG</b><p style="margin-top:6px">Berangkat Terjadwal, Perjalanan Lebih Nyaman.<br><i>Angkot Tertib, Bandung Lebih Baik.</i></p><p class="small">Prototipe riset mata kuliah MSTR, Universitas Pendidikan Indonesia. Bukan layanan resmi pemerintah atau operator angkot.</p></div>
+  <div><b style="color:#fff">Layanan</b><ul><li><a href="#papan">Papan Keberangkatan Ledeng</a></li><li><a href="#shelter">Smart Angkot Shelter</a></li><li><a href="#qr">Kode QR &amp; Poster</a></li><li><a href="#masukan">Kirim Masukan</a></li></ul></div>
+  <div><b style="color:#fff">Petugas</b><ul><li><a href="#sopir">Portal Pengemudi</a></li><li><a href="#admin">Dasbor Pengelola</a></li></ul><b style="color:#fff">Informasi</b><ul><li><a href="#privasi">Privasi &amp; Ketentuan</a></li><li><a href="#tentang">Tentang Proyek</a></li></ul></div>
+  <div><b style="color:#fff">Tampilan</b><p style="margin:.4em 0"><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="lowdata"> Mode hemat data</label></p><p class="small" id="cacheInfo"></p></div>
+ </div>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- Core scheduling logic: no DOM access, testable on its own -->
+<script id="core">
+var AT={};
+(function(A){
+const NA='Informasi belum tersedia';
+const toMin=t=>{const p=String(t).split(/[:.]/).map(Number);return p[0]*60+(p[1]||0)};
+const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+'.'+String(((m%60)+60)%60).padStart(2,'0')};
+const wib=(ms=Date.now())=>new Date(ms+7*36e5); // Asia/Jakarta: UTC+7, tanpa DST — baca dengan getter UTC
+const ymd=d=>d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+const todayWIB=(ms)=>ymd(wib(ms));
+const nowMin=(ms=Date.now())=>{const d=wib(ms);return d.getUTCHours()*60+d.getUTCMinutes()+d.getUTCSeconds()/60};
+const dow=s=>new Date(s+'T00:00:00Z').getUTCDay();
+const dayKind=(cfg,s)=>{const h=(cfg.holidays||[]).find(x=>x.date===s);if(h)return{k:'libur',label:'Hari libur: '+h.label};const d=dow(s);return d===0||d===6?{k:'akhirpekan',label:'Akhir pekan'}:{k:'kerja',label:'Hari kerja'}};
+const periodAt=(cfg,t)=>{const p=cfg.periods.find(p=>t>=toMin(p.a)&&t<toMin(p.b));return p?p.k:'low'};
+const headway=(cfg,r,t,kind)=>{let k=periodAt(cfg,t);if(kind!=='kerja')k=cfg.weekendMode==='low'?'low':(k==='peak'?'normal':k);const h=+r.hw[k];return h>=1?h:10};
+function genDay(cfg,fleet,s){
+ const kind=dayKind(cfg,s),trips=[],notes=[];
+ for(const r of cfg.routes){
+  if(!r.active)continue;
+  const ex=(cfg.exceptions||[]).find(e=>e.date===s&&(!e.route||e.route===r.id));
+  if(ex&&ex.mode==='none'){notes.push('Trayek '+r.id+' ditiadakan pada tanggal ini: '+(ex.note||'layanan khusus'));continue}
+  const e=toMin(r.end);let t=toMin(r.start)+(+r.offset||0),n=0;
+  while(t<e&&n<500){const h=headway(cfg,r,t,kind.k);trips.push({id:s+'_'+r.id+'_'+hm(t).replace('.',''),date:s,route:r.id,min:t,bay:+r.bay,period:periodAt(cfg,t),hw:h});t+=h;n++}
+ }
+ trips.sort((a,b)=>a.min-b.min||a.route.localeCompare(b.route));
+ for(const r of cfg.routes){
+  const rt=trips.filter(x=>x.route===r.id);if(!rt.length)continue;
+  const vs=(fleet||[]).filter(v=>v.route===r.id&&v.avail);
+  if(!vs.length){rt.forEach(x=>x.veh=null);notes.push('Trayek '+r.id+': belum ada armada tersedia untuk ditugaskan.');continue}
+  const cyc=+r.cycle||0,free=vs.map(()=>-1e9);let short=0;
+  rt.forEach((x,i)=>{if(!cyc){x.veh=vs[i%vs.length].id;return}
+   const j=free.findIndex(f=>f<=x.min);if(j<0){x.veh=null;x.short=true;short++;return}x.veh=vs[j].id;free[j]=x.min+cyc});
+  if(!cyc)notes.push('Trayek '+r.id+': waktu putar kendaraan belum diisi, sehingga bentrok penugasan kendaraan belum dapat diperiksa.');
+  if(short)notes.push('Trayek '+r.id+': '+short+' keberangkatan belum mendapat kendaraan (armada tidak cukup untuk waktu putar '+cyc+' menit).');
+ }
+ const conf=[],byBay={};trips.forEach(x=>(byBay[x.bay]=byBay[x.bay]||[]).push(x));
+ for(const b in byBay){const l=byBay[b];for(let i=1;i<l.length;i++)if(l[i].min-l[i-1].min<(+cfg.minBayGap||2)&&l[i].route!==l[i-1].route){conf.push([l[i-1].id,l[i].id]);l[i].bayConflict=true}}
+ return{kind,trips,notes,conf};
+}
+const capacity=h=>h>0?60/h:0;
+// Adaptive headway: H_demand = 60 / (demand / (seats*load)); bounded by [hmin,hmax]; never below fleet limit cycle/fleet.
+function adaptive(p){
+ const why=[];const d=+p.demand,s=+p.seats,l=+p.load||0.8,hmin=+p.hmin||4,hmax=+p.hmax||15;
+ if(!(d>0)||!(s>0))return{h:null,why:['Permintaan penumpang terverifikasi dan kapasitas kursi diperlukan. '+NA+'.']};
+ const need=d/(s*l);let h=Math.floor(60/need);why.push('Kebutuhan: '+d+' penumpang/jam ÷ ('+s+' kursi × '+l+') = '+need.toFixed(1)+' keberangkatan/jam → H ≈ '+(60/need).toFixed(1)+' menit');
+ if(h<hmin){h=hmin;why.push('Dibatasi H minimum '+hmin+' menit (kapasitas terminal/keselamatan)')}
+ if(h>hmax){h=hmax;why.push('Dibatasi H maksimum '+hmax+' menit (batas waktu tunggu penumpang)')}
+ if(+p.cycle>0&&+p.fleet>0){const hf=Math.ceil(+p.cycle/+p.fleet);if(h<hf){h=hf;why.push('Armada '+p.fleet+' unit dengan waktu putar '+p.cycle+' menit hanya mampu H ≥ '+hf+' menit')}}
+ else why.push('Batas armada tidak diperiksa: waktu putar atau jumlah armada belum diisi');
+ return{h,why};
+}
+Object.assign(A,{NA,toMin,hm,wib,ymd,todayWIB,nowMin,dow,dayKind,periodAt,headway,genDay,capacity,adaptive});
+})(AT);
+</script>
+
+<script>
+{
+const {NA,toMin,hm,wib,ymd,todayWIB,nowMin,genDay,capacity,adaptive,periodAt}=AT;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='angkottepat-demo-v1',PKEY='angkottepat-pref-v1';
+const STATUSES=['TERJADWAL','MENUNGGU PENUMPANG','SIAP BERANGKAT','MENUNGGU JALUR AMAN','TERTUNDA','TELAH BERANGKAT','DIBATALKAN'];
+const PLABEL={peak:'Jam sibuk',normal:'Jam normal',low:'Permintaan rendah'};
+const today=todayWIB();
+const CORR=['ledeng','upi','museum','isola','cipaku','gegerkalong','nhi'];
+const DEF={v:1,
+ stops:[
+  {id:'ledeng',name:'Terminal Ledeng',type:'terminal',lat:-6.8543,lng:107.5947,access:'Usulan: ramp landai dan jalur pejalan kaki terpisah dari jalur kendaraan di Smart Angkot Shelter (belum dibangun).'},
+  {id:'upi',name:'Universitas Pendidikan Indonesia (gerbang Setiabudi)',type:'ref',lat:-6.8606,lng:107.5937,access:NA},
+  {id:'museum',name:'Museum Pendidikan Nasional UPI',type:'ref',lat:-6.8616,lng:107.5932,access:NA},
+  {id:'isola',name:'Villa Isola',type:'ref',lat:-6.8633,lng:107.5939,access:NA},
+  {id:'cipaku',name:'Jalan Cipaku (persimpangan)',type:'ref',lat:-6.8668,lng:107.5967,access:NA},
+  {id:'gegerkalong',name:'Gegerkalong (persimpangan Setiabudi)',type:'ref',lat:-6.8697,lng:107.5938,access:NA},
+  {id:'nhi',name:'NHI Bandung (Poltekpar)',type:'ref',lat:-6.8752,lng:107.5957,access:NA}],
+ pub:{routes:[
+  {id:'03',name:'Abdul Muis–Ledeng',from:'Abdul Muis',to:'Ledeng',color:'#0E7C66',bay:1,offset:0,start:'06:00',end:'20:00',hw:{peak:6,normal:10,low:15},cycle:'',fare:'',fareSrc:'',status:'Konfigurasi riset — belum diverifikasi',updated:'2026-12-03',active:true},
+  {id:'05',name:'Cicaheum–Ledeng',from:'Cicaheum',to:'Ledeng',color:'#2D5BD3',bay:2,offset:2,start:'06:00',end:'20:00',hw:{peak:6,normal:10,low:15},cycle:'',fare:'',fareSrc:'',status:'Konfigurasi riset — belum diverifikasi',updated:'2026-12-03',active:true},
+  {id:'15',name:'Margahayu Raya–Ledeng',from:'Margahayu Raya',to:'Ledeng',color:'#B03A74',bay:3,offset:4,start:'06:00',end:'20:00',hw:{peak:6,normal:10,low:15},cycle:'',fare:'',fareSrc:'',status:'Konfigurasi riset — belum diverifikasi',updated:'2026-12-03',active:true}],
+  periods:[{k:'low',a:'06:00',b:'07:00'},{k:'peak',a:'07:00',b:'09:00'},{k:'normal',a:'09:00',b:'16:00'},{k:'peak',a:'16:00',b:'18:00'},{k:'low',a:'18:00',b:'20:00'}],
+  weekendMode:'normal',holidays:[],exceptions:[],minBayGap:2,mode:'fixed',publishedAt:Date.now(),version:1},
+ draft:null,
+ fleet:['03','05','15'].flatMap(r=>[1,2,3,4,5,6].map(i=>({id:'DEMO-'+r+'-'+String.fromCharCode(64+i),route:r,avail:true}))),
+ drivers:[{id:'drv03',name:'Pengemudi Demo Trayek 03',route:'03',vehicle:'DEMO-03-A'},{id:'drv05',name:'Pengemudi Demo Trayek 05',route:'05',vehicle:'DEMO-05-A'},{id:'drv15',name:'Pengemudi Demo Trayek 15',route:'15',vehicle:'DEMO-15-A'}],
+ actual:{},history:[],issues:[],announcements:[],traffic:[],feedback:[],audit:[],savedAt:Date.now()};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==1)S=JSON.parse(JSON.stringify(DEF));
+let P;try{P=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
+P=Object.assign({fav:[],subs:[],notif:false,lowdata:false},P||{});
+let cache={};
+const save=()=>{S.savedAt=Date.now();cache={};try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem(PKEY,JSON.stringify(P))}catch(e){}};
+const day=(s,cfg=S.pub)=>{const k=s+(cfg===S.pub?'p':'d');return cache[k]||(cache[k]=genDay(cfg,S.fleet,s))};
+const R=(id,cfg=S.pub)=>cfg.routes.find(r=>r.id===id);
+const stopName=id=>(S.stops.find(s=>s.id===id)||{}).name||id;
+const fmtTime=ms=>{const d=wib(ms);return ymd(d).split('-').reverse().join('/')+' '+hm(d.getUTCHours()*60+d.getUTCMinutes())+' WIB'};
+const rb=id=>{const r=R(id)||{color:'#555'};return `<span class="rb" style="background:${esc(r.color)}" aria-label="Trayek ${esc(id)}">${esc(id)}</span>`};
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').append(t);setTimeout(()=>t.remove(),6000)}
+
+/* ---------- simulated backend: role check on every write (production: Supabase RLS) ---------- */
+let session={role:'public',name:'Publik'};
+const PERM={'feedback.submit':['public','driver','admin'],'trip.status':['driver','admin'],'trip.confirm':['admin'],'config.draft':['admin'],'config.publish':['admin'],'ann.write':['admin'],'traffic.write':['admin'],'fleet.write':['admin'],'stop.write':['admin'],'feedback.read':['admin'],'audit.read':['admin']};
+function api(act,detail,fn){
+ if(!(PERM[act]||[]).includes(session.role)){toast('Akses ditolak: peran '+session.role.toUpperCase()+' tidak berwenang ('+act+').');throw new Error('403 '+act)}
+ const out=fn();
+ if(act!=='feedback.submit'&&act!=='feedback.read')S.audit.unshift({at:Date.now(),who:session.name,role:session.role,act,detail});
+ S.audit=S.audit.slice(0,300);save();return out;
+}
+function statusOf(t){const a=S.actual[t.id];if(a)return{code:a.status,src:a.confirmed?'Dikonfirmasi operator':'Dilaporkan pengemudi',a};return{code:'TERJADWAL',src:null}}
+function stHTML(t,showUnc=true){const s=statusOf(t);const past=!s.src&&t.date===today&&t.min<nowMin();
+ return `<span class="st st-${s.code.replace(/ /g,'_')}">${esc(s.code)}</span>${s.src?`<span class="unc">${esc(s.src)} · ${esc(fmtTime(s.a.at).slice(-9))}</span>`:showUnc?`<span class="unc">${past?'Waktu jadwal telah lewat · ':''}STATUS AKTUAL BELUM TERKONFIRMASI</span>`:''}`}
+const cdText=(t)=>{const d=(t.min-nowMin())*60;if(t.date!==today)return'';if(d<=0)return'Lewat jadwal';const m=Math.floor(d/60),s=Math.floor(d%60);return(m>=60?Math.floor(m/60)+' j '+(m%60)+' m':String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'))};
+
+/* ---------- illustrations ---------- */
+const HERO=`<svg viewBox="0 0 560 400" role="img" aria-labelledby="hT"><title id="hT">Ilustrasi orisinal usulan Smart Angkot Shelter di Jalan Dr. Setiabudi dengan angkot di boarding bay dan papan keberangkatan digital</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ee"/><stop offset="1" stop-color="#eaf6f1"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a60"/><stop offset="1" stop-color="#1b6a47"/></linearGradient></defs>
+<rect width="560" height="400" fill="url(#sky)"/><circle cx="470" cy="70" r="34" fill="#F4B942" opacity=".85"/>
+<path d="M0 200 Q90 120 180 170 T360 150 T560 175 V260 H0Z" fill="#7cbf9a"/><path d="M0 230 Q120 170 240 215 T560 205 V270 H0Z" fill="url(#hill)"/>
+<rect y="262" width="560" height="138" fill="#3b4b57"/><rect y="262" width="560" height="10" fill="#c9d4d0"/>
+<g fill="#F4B942">${[0,1,2,3,4,5,6].map(i=>`<rect x="${20+i*84}" y="336" width="44" height="6" rx="3"/>`).join('')}</g>
+<g transform="translate(60 120)"><rect x="-8" y="0" width="300" height="16" rx="5" fill="#172B3A"/>${[0,1,2,3,4,5].map(i=>`<rect x="${2+i*48}" y="-12" width="44" height="12" fill="#2a5d8f" stroke="#cfe3f5" stroke-width="1.5" transform="skewX(-18)"/>`).join('')}
+<rect x="6" y="16" width="8" height="128" fill="#172B3A"/><rect x="270" y="16" width="8" height="128" fill="#172B3A"/><rect x="140" y="16" width="6" height="128" fill="#172B3A"/>
+<rect x="20" y="30" width="112" height="56" rx="6" fill="#0b1620"/><text x="28" y="48" font-size="11" font-weight="800" fill="#F4B942" font-family="Plus Jakarta Sans,sans-serif">KEBERANGKATAN</text>
+<g font-size="10" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" fill="#fff"><rect x="28" y="54" width="16" height="10" rx="2" fill="#0E7C66"/><text x="31" y="62">03</text><text x="50" y="62">07.00 BAY 1</text><rect x="28" y="68" width="16" height="10" rx="2" fill="#2D5BD3"/><text x="31" y="76">05</text><text x="50" y="76">07.02 BAY 2</text></g>
+<rect x="160" y="96" width="96" height="8" rx="3" fill="#8a6a3a"/><rect x="166" y="104" width="6" height="22" fill="#5a4426"/><rect x="244" y="104" width="6" height="22" fill="#5a4426"/>
+<path d="M-40 144 L6 132 L6 144Z" fill="#9aa9a3"/><rect x="-40" y="140" width="330" height="6" fill="#9aa9a3"/>
+<circle cx="268" cy="30" r="5" fill="#172B3A"/><rect x="262" y="24" width="12" height="7" rx="2" fill="#172B3A"/></g>
+<g transform="translate(300 232)"><rect x="0" y="20" width="220" height="74" rx="14" fill="#fff" stroke="#172B3A" stroke-width="3"/><path d="M178 20 Q214 22 220 54 V94 H178Z" fill="#e9f3ee" stroke="#172B3A" stroke-width="3"/>
+<rect x="0" y="66" width="220" height="10" fill="#126746"/>${[0,1,2,3].map(i=>`<rect x="${12+i*40}" y="30" width="32" height="26" rx="5" fill="#9fd0e6" stroke="#172B3A" stroke-width="2"/>`).join('')}<rect x="184" y="28" width="28" height="26" rx="5" fill="#9fd0e6" stroke="#172B3A" stroke-width="2"/>
+<rect x="68" y="4" width="70" height="18" rx="5" fill="#F4B942" stroke="#172B3A" stroke-width="2.5"/><text x="80" y="17" font-size="11" font-weight="800" fill="#172B3A" font-family="Plus Jakarta Sans,sans-serif">TRAYEK</text>
+<ellipse cx="110" cy="104" rx="120" ry="7" fill="#0003"/><circle cx="46" cy="94" r="16" fill="#172B3A"/><circle cx="46" cy="94" r="6" fill="#c9d4d0"/><circle cx="178" cy="94" r="16" fill="#172B3A"/><circle cx="178" cy="94" r="6" fill="#c9d4d0"/><rect x="212" y="70" width="10" height="8" rx="2" fill="#F4B942"/></g>
+<text x="18" y="388" font-size="12" fill="#e6eef0" font-family="Plus Jakarta Sans,sans-serif">Ilustrasi konsep — fasilitas usulan, belum dibangun</text></svg>`;
+
+/* ---------- pages ---------- */
+const PAGES={};
+const stopOpts=(sel)=>{const ends=[...new Set(S.pub.routes.map(r=>r.from))];return `<optgroup label="Koridor Jl. Dr. Setiabudi">${CORR.map(id=>`<option value="${id}"${id===sel?' selected':''}>${esc(stopName(id))}</option>`).join('')}</optgroup><optgroup label="Ujung trayek lain">${ends.map(e=>`<option value="end:${esc(e)}"${'end:'+e===sel?' selected':''}>${esc(e)}</option>`).join('')}</optgroup>`};
+function searchForm(){const n=nowMin();return `<form class="search" id="sf" aria-labelledby="sfh"><h2 id="sfh" style="font-size:20px">Cari angkot</h2><div class="f">
+<div><label for="sOrig">Lokasi keberangkatan</label><select id="sOrig">${stopOpts('ledeng')}</select></div>
+<div><label for="sDest">Tujuan perjalanan</label><select id="sDest">${stopOpts('upi')}</select></div>
+<div><label for="sDate">Tanggal perjalanan</label><input type="date" id="sDate" value="${today}" required></div>
+<div><label for="sTime">Waktu keberangkatan (WIB)</label><input type="time" id="sTime" value="${hm(Math.floor(n)).replace('.',':')}" required></div>
+<button type="button" class="btn s o swap" id="swap">⇅ Tukar asal dan tujuan</button></div>
+<div class="row" style="margin-top:14px"><button class="btn y" type="submit">CARI ANGKOT SEKARANG</button><a class="btn o" href="#jadwal">LIHAT SEMUA JADWAL</a></div></form>`}
+function bindSearch(){const f=$('#sf');if(!f)return;$('#swap').onclick=()=>{const a=$('#sOrig').value;$('#sOrig').value=$('#sDest').value;$('#sDest').value=a};
+ f.onsubmit=e=>{e.preventDefault();const q={o:$('#sOrig').value,d:$('#sDest').value,date:$('#sDate').value,time:$('#sTime').value};sessionQ=q;if(location.hash!=='#jadwal')location.hash='jadwal';else render()}}
+let sessionQ=null,sortBy='dep';
+
+function doSearch(q){
+ const {o,d}=q;const t=toMin(q.time);const out=[];const msgs=[];
+ if(o===d)return{out,msgs:['Lokasi keberangkatan dan tujuan sama. Silakan pilih tujuan lain.']};
+ const pos=id=>id.startsWith('end:')?99:CORR.indexOf(id);
+ for(const r of S.pub.routes){if(!r.active)continue;
+  const okO=o.startsWith('end:')?o==='end:'+r.from:true,okD=d.startsWith('end:')?d==='end:'+r.from:true;if(!okO||!okD)continue;
+  const south=pos(d)>pos(o);
+  if(!south){msgs.push(`Trayek ${r.id} (${r.name}) arah menuju Ledeng: jadwal dari ${r.from} belum tersedia dalam konfigurasi riset. ${NA}.`);continue}
+  const dd=day(q.date).trips.filter(x=>x.route===r.id&&x.min>=t).slice(0,6);
+  if(!dd.length)msgs.push(`Trayek ${r.id}: tidak ada keberangkatan terjadwal (demonstrasi) dari Terminal Ledeng setelah ${q.time} pada tanggal tersebut.`);
+  dd.forEach(x=>out.push({x,r,atLedeng:o==='ledeng',o,d}));
+ }
+ const sorters={dep:(a,b)=>a.x.min-b.x.min,wait:(a,b)=>a.x.min-b.x.min,dur:(a,b)=>a.x.min-b.x.min};
+ out.sort(sorters[sortBy]);return{out,msgs};
+}
+function resultHTML(q){
+ const {out,msgs}=doSearch(q);const t=toMin(q.time);const lbl=id=>id.startsWith('end:')?id.slice(4):stopName(id);
+ return `<p class="small mute" aria-live="polite">${out.length} keberangkatan ditemukan dari <b>${esc(lbl(q.o))}</b> ke <b>${esc(lbl(q.d))}</b>, ${esc(q.date.split('-').reverse().join('/'))} mulai ${esc(q.time)} WIB · ${esc(AT.dayKind(S.pub,q.date).label)}</p>
+ <div class="row" role="group" aria-label="Urutkan hasil"><span class="small"><b>Urutkan:</b></span>${[['dep','Keberangkatan terdekat'],['dur','Waktu perjalanan'],['wait','Waktu tunggu']].map(([k,l])=>`<button class="btn s ${sortBy===k?'':'o'}" data-sort="${k}" aria-pressed="${sortBy===k}">${l}</button>`).join('')}</div>
+ ${sortBy==='dur'?`<p class="note">Waktu perjalanan belum didukung data terverifikasi, sehingga urutan mengikuti keberangkatan terdekat.</p>`:''}
+ ${out.some(o=>!o.atLedeng)?`<p class="note">Jadwal di bawah adalah waktu keberangkatan dari <b>Terminal Ledeng</b>. Perkiraan waktu angkot melintas di ${esc(lbl(q.o))}: <b>${NA}</b>.</p>`:''}
+ <div class="res">${out.map(({x,r,atLedeng})=>{const w=x.min-t;
+  return `<article class="ri"><div>${rb(r.id)}</div><div><h3 style="margin:0">${esc(r.name)}</h3><dl>
+  <dt>Lokasi naik</dt><dd>${esc(atLedeng?'Terminal Ledeng — Bay '+x.bay:lbl(q.o))}</dd><dt>Lokasi turun</dt><dd>${esc(lbl(q.d))}</dd>
+  <dt>Perkiraan waktu tunggu</dt><dd>${atLedeng?Math.round(w)+' menit (menurut jadwal)':NA}</dd><dt>Perkiraan waktu perjalanan</dt><dd>${NA}</dd>
+  <dt>Tarif</dt><dd>${r.fare&&r.fareSrc?esc(r.fare)+' <span class="small mute">(sumber: '+esc(r.fareSrc)+')</span>':NA}</dd><dt>Boarding bay</dt><dd>${atLedeng?'Bay '+x.bay:'Tidak berlaku di titik ini'}</dd>
+  <dt>Status pelayanan</dt><dd>${stHTML(x)}</dd></dl><p class="small" style="margin:8px 0 0"><a href="#trayek-${r.id}">Detail trayek ${r.id}</a></p></div>
+  <div class="tm"><div class="small mute">Jadwal</div><div class="big t">${hm(x.min)}</div><div class="small mute">WIB</div></div></article>`}).join('')}
+ ${!out.length?`<div class="card"><b>Tidak ada hasil.</b><p class="mute" style="margin:6px 0 0">Coba ubah waktu, tanggal, atau tujuan.</p></div>`:''}
+ ${msgs.map(m=>`<p class="note">${esc(m)}</p>`).join('')}</div>`}
+
+PAGES.beranda=()=>{const nxt=day(today).trips.filter(t=>t.min>=nowMin()).slice(0,3);const ann=S.announcements.slice(0,2);
+return `<section class="hero band"><div class="wrap"><div><span class="tag y">Prototipe riset · Terminal Ledeng – Jl. Dr. Setiabudi</span><h1 style="margin-top:12px">Mau ke Mana Hari Ini?</h1>
+<p class="lead">Cek jadwal keberangkatan angkot, temukan trayek perjalanan, dan nikmati transportasi Bandung yang lebih teratur.</p>${searchForm()}</div>
+<div class="art">${HERO}</div></div></section>
+${ann.length?`<section class="band" style="padding-bottom:0"><div class="wrap">${ann.map(a=>`<div class="note g" role="status"><b>Pengumuman pengelola</b> · <span class="small">${esc(fmtTime(a.at))}</span><br>${esc(a.text)}</div>`).join('')}</div></section>`:''}
+<section class="band"><div class="wrap grid g2">
+<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:24px;margin:0">Berikutnya dari Terminal Ledeng</h2><span class="t mute" data-clock></span></div>
+<p class="small mute">Waktu keberangkatan menurut jadwal demonstrasi. Hitung mundur berdasarkan jadwal, bukan keberangkatan aktual.</p>
+${nxt.length?nxt.map(t=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:10px 0">${rb(t.route)}<div style="flex:1"><b>${esc(R(t.route).from)}</b><br><span class="small mute">Bay ${t.bay}</span></div><div style="text-align:right"><b class="t" style="font-size:22px">${hm(t.min)}</b><br><span class="small t" data-cd="${t.id}">${cdText(t)}</span></div></div>`).join(''):`<p>Tidak ada keberangkatan terjadwal lagi hari ini (demonstrasi).</p>`}
+<a class="btn n" href="#papan" style="margin-top:8px">Buka papan keberangkatan</a></div>
+<div class="grid g2" style="gap:12px">${[['#jadwal','Jadwal Angkot','Semua keberangkatan per trayek'],['#peta','Peta Trayek','Koridor Setiabudi & titik naik'],['#shelter','Smart Shelter','Kenali boarding bay'],['#halte','Halte Terdekat','Cari titik naik terdekat'],['#info','Info Perjalanan','Pengumuman & lalu lintas'],['#masukan','Kirim Masukan','Bantu kami memperbaiki layanan']].map(([h,t,d])=>`<a href="${h}" class="card" style="text-decoration:none;color:var(--ink);padding:16px"><b>${t}</b><br><span class="small mute">${d}</span></a>`).join('')}</div>
+</div></section>
+<section class="band" style="background:var(--soft)"><div class="wrap"><h2>Trayek dalam konfigurasi riset</h2><p class="mute">Tiga trayek berikut adalah referensi awal penelitian. Informasi operasional terkininya belum diverifikasi.</p>
+<div class="grid g3">${S.pub.routes.map(r=>routeCard(r)).join('')}</div></div></section>`};
+const routeCard=r=>`<a class="card" href="#trayek-${r.id}" style="text-decoration:none;color:var(--ink);border-top:8px solid ${esc(r.color)}"><div class="row">${rb(r.id)}<h3 style="margin:0">${esc(r.name)}</h3></div><p class="small mute" style="margin:10px 0 6px">Titik awal ${esc(r.from)} · Titik akhir ${esc(r.to)}</p><span class="tag">${esc(r.status)}</span><p class="small" style="margin:10px 0 0">Bay ${r.bay} di Terminal Ledeng · operasional demo ${esc(r.start)}–${esc(r.end)}</p></a>`;
+
+PAGES.jadwal=()=>{const q=sessionQ;const dsel=jadwalDate||today;const g=day(dsel);
+return `<section class="band"><div class="wrap"><h1>Jadwal Angkot</h1><p class="mute">Jadwal demonstrasi keberangkatan dari Terminal Ledeng. Parameter interval adalah usulan penelitian, bukan jadwal resmi.</p>
+<div class="grid g2" style="align-items:start"><div>${searchForm()}</div><div id="results">${q?resultHTML(q):'<div class="card"><b>Pilih asal dan tujuan</b><p class="mute" style="margin:6px 0 0">Hasil pencarian akan tampil di sini.</p></div>'}</div></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Tabel keberangkatan</h2><div class="row"><label for="jd" style="margin:0">Tanggal</label><input id="jd" type="date" value="${dsel}" style="width:auto"></div></div>
+<p class="small mute">${esc(g.kind.label)} · ${g.trips.length} keberangkatan terjadwal (demonstrasi) · zona waktu Asia/Jakarta (WIB)</p>
+<div class="row" role="group" aria-label="Saring trayek">${S.pub.routes.map(r=>`<label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:600"><input type="checkbox" class="jf" value="${r.id}" ${jf.includes(r.id)?'checked':''}> ${rb(r.id)} ${esc(r.from)}</label>`).join('')}</div>
+${g.notes.filter(n=>/ditiadakan/.test(n)).map(n=>`<p class="note">${esc(n)}</p>`).join('')}
+<table class="stack" style="margin-top:10px"><thead><tr><th>Jadwal</th><th>Trayek</th><th>Tujuan</th><th>Bay</th><th>Periode</th><th>Status</th></tr></thead><tbody>
+${g.trips.filter(t=>jf.includes(t.route)).map(t=>`<tr><td class="t"><b>${hm(t.min)}</b></td><td>${rb(t.route)}</td><td>${esc(R(t.route).from)}</td><td>Bay ${t.bay}</td><td>${PLABEL[t.period]} · H ${t.hw} mnt</td><td>${stHTML(t,false)}</td></tr>`).join('')||'<tr><td colspan="6">Tidak ada keberangkatan terjadwal.</td></tr>'}</tbody></table></div></section>`};
+let jadwalDate=null,jf=['03','05','15'];
+function bindJadwal(){bindSearch();$('#jd').onchange=e=>{jadwalDate=e.target.value;render()};$$('.jf').forEach(c=>c.onchange=()=>{jf=$$('.jf').filter(x=>x.checked).map(x=>x.value);render()});
+ $$('[data-sort]').forEach(b=>b.onclick=()=>{sortBy=b.dataset.sort;$('#results').innerHTML=resultHTML(sessionQ);bindJadwalSort()});
+ if(sessionQ){['o','d'].forEach((k,i)=>$(i?'#sDest':'#sOrig').value=sessionQ[k]);$('#sDate').value=sessionQ.date;$('#sTime').value=sessionQ.time}}
+function bindJadwalSort(){$$('[data-sort]').forEach(b=>b.onclick=()=>{sortBy=b.dataset.sort;$('#results').innerHTML=resultHTML(sessionQ);bindJadwalSort()})}
+
+PAGES.trayek=()=>`<section class="band"><div class="wrap"><h1>Trayek Angkot</h1><p class="mute">Warna di situs ini hanya untuk membantu identifikasi dan bukan warna resmi kendaraan angkot.</p><div class="grid g3">${S.pub.routes.map(routeCard).join('')}</div></div></section>`;
+function routePage(id){const r=R(id);if(!r)return notFound();const g=day(today);const ts=g.trips.filter(t=>t.route===id);const fav=P.fav.includes(id);
+ const byH={};ts.forEach(t=>(byH[Math.floor(t.min/60)]=byH[Math.floor(t.min/60)]||[]).push(t));
+ return `<section class="band" style="background:${esc(r.color)};color:#fff"><div class="wrap"><a href="#trayek" style="color:#fff">← Semua trayek</a><div class="row" style="margin-top:10px"><span class="rb" style="background:#fff;color:${esc(r.color)};font-size:22px;height:44px">${r.id}</span><h1 style="margin:0;color:#fff">Trayek ${r.id} — ${esc(r.name)}</h1></div>
+ <div class="row" style="margin-top:14px"><button class="btn y" id="favBtn" aria-pressed="${fav}">${fav?'★ Trayek favorit':'☆ Simpan sebagai favorit'}</button><a class="btn w" href="#papan">Papan keberangkatan</a></div></div></section>
+ <section class="band"><div class="wrap grid g2" style="align-items:start"><div class="card"><h2 style="font-size:24px">Informasi trayek</h2><table><tbody>
+ ${[['Nomor dan nama trayek',r.id+' — '+r.name],['Titik awal',r.from],['Titik akhir',r.to],['Lokasi naik angkot','Terminal Ledeng — Boarding Bay '+r.bay+' (usulan Smart Angkot Shelter)'],['Jadwal operasional (demonstrasi)',r.start+'–'+r.end+' WIB'],['Tarif resmi',r.fare&&r.fareSrc?r.fare+' (sumber: '+r.fareSrc+')':NA],['Informasi aksesibilitas','Usulan ramp landai dan area tunggu berkursi di shelter Ledeng. Aksesibilitas kendaraan: '+NA],['Status layanan',r.status],['Tanggal pembaruan informasi',r.updated.split('-').reverse().join('/')]].map(([a,b])=>`<tr><th scope="row" style="width:42%">${a}</th><td>${esc(b)}</td></tr>`).join('')}
+ </tbody></table>
+ <h3 style="margin-top:18px">Interval keberangkatan (usulan riset)</h3><table><thead><tr><th>Periode</th><th>Jam</th><th>H</th><th>C = 60/H</th></tr></thead><tbody>${S.pub.periods.map(p=>`<tr><td>${PLABEL[p.k]}</td><td class="t">${p.a}–${p.b}</td><td>${r.hw[p.k]} mnt</td><td>${capacity(r.hw[p.k]).toFixed(1)}/jam</td></tr>`).join('')}</tbody></table>
+ <p class="small mute">Akhir pekan dan hari libur: jam sibuk memakai interval normal (dapat diatur pengelola).</p></div>
+ <div class="card"><h2 style="font-size:24px">Daftar pemberhentian</h2><p class="note">Belum ada pemberhentian yang terverifikasi untuk trayek ini. Titik di bawah adalah <b>titik referensi koridor</b> yang diasumsikan dalam konfigurasi riset dan perlu diverifikasi di lapangan.</p>
+ <ol style="padding-left:0;list-style:none;margin:0">${CORR.map((s,i)=>`<li class="row" style="gap:12px;padding:6px 0"><span style="width:16px;height:16px;border-radius:50%;border:4px solid ${esc(r.color)};background:${i===0?esc(r.color):'var(--card)'}"></span>${esc(stopName(s))}</li>`).join('')}<li class="row" style="gap:12px;padding:6px 0" ><span style="width:16px;height:16px;border-radius:50%;background:${esc(r.color)}"></span>… menuju ${esc(r.from)} (rute lanjutan: ${NA})</li></ol>
+ <a class="btn o s" href="#peta" style="margin-top:10px">Lihat peta perjalanan</a></div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap card"><h2 style="font-size:24px">Jadwal hari ini dari Terminal Ledeng</h2><p class="small mute">${esc(g.kind.label)} · ${ts.length} keberangkatan (demonstrasi)</p>
+ ${ts.length?`<table><tbody>${Object.keys(byH).map(h=>`<tr><th class="t" style="width:60px;font-size:18px;color:var(--ink)">${String(h).padStart(2,'0')}</th><td>${byH[h].map(t=>`<span class="t" style="display:inline-block;min-width:3.2em;font-weight:600">${String(t.min%60).padStart(2,'0')}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table>`:'<p>Tidak ada keberangkatan terjadwal hari ini.</p>'}
+ <h3 style="margin-top:18px">Pengingat keberangkatan</h3><div class="row"><label for="subT" style="margin:0">Pilih jadwal</label><select id="subT" style="width:auto">${ts.filter(t=>t.min>nowMin()).map(t=>`<option value="${t.id}">${hm(t.min)}</option>`).join('')}</select><button class="btn s" id="subBtn">Ingatkan saya</button></div><p class="small mute">Pengingat 5 menit sebelum jadwal dan saat status berubah. Tidak memerlukan data pribadi.</p></div></section>`}
+function bindRoute(id){$('#favBtn').onclick=()=>{P.fav=P.fav.includes(id)?P.fav.filter(x=>x!==id):[...P.fav,id];saveP();render()};
+ const sb=$('#subBtn');if(sb)sb.onclick=()=>{const v=$('#subT').value;if(!v)return toast('Tidak ada jadwal tersisa hari ini.');addSub(v)}}
+
+/* map */
+function mapSVG(){const W=600,H=520;const xs=S.stops.map(s=>s.lng),ys=S.stops.map(s=>s.lat);const x0=Math.min(...xs)-.0025,x1=Math.max(...xs)+.0025,y0=Math.min(...ys)-.0012,y1=Math.max(...ys)+.0012;
+ const sc=Math.min(W/(x1-x0),H/((y1-y0)*1.0));const px=s=>[(s.lng-x0)*sc+(W-(x1-x0)*sc)/2,(y1-s.lat)*sc+(H-(y1-y0)*sc)/2];
+ const pts=CORR.map(id=>px(S.stops.find(s=>s.id===id)));
+ const lines=S.pub.routes.filter(r=>mapF.includes(r.id)).map((r,i)=>`<polyline points="${pts.map(p=>(p[0]+(i-1)*7)+','+p[1]).join(' ')}" fill="none" stroke="${esc(r.color)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 7" opacity=".9"><title>Trayek ${r.id} — ilustrasi konseptual</title></polyline>`).join('');
+ const mk=S.stops.map(s=>{const[x,y]=px(s);const hl=mapQ&&s.name.toLowerCase().includes(mapQ.toLowerCase());const sel=mapSel===s.id;
+  return `<g class="mk" tabindex="0" role="button" data-stop="${s.id}" aria-label="${esc(s.name)}">${s.type==='terminal'?`<rect x="${x-13}" y="${y-13}" width="26" height="26" rx="6" fill="#172B3A" stroke="${sel||hl?'#F4B942':'#fff'}" stroke-width="${sel||hl?5:3}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="800" fill="#F4B942">T</text>`:`<circle cx="${x}" cy="${y}" r="${sel||hl?12:9}" fill="#fff" stroke="${sel||hl?'#F4B942':'#126746'}" stroke-width="4"/>`}
+  <text x="${x+18}" y="${y+5}" font-size="15" font-weight="700" fill="currentColor" paint-order="stroke" stroke="var(--bg)" stroke-width="5">${esc(s.name.replace(/ \(.*\)/,''))}</text></g>`}).join('');
+ const user=userPos?(()=>{const[x,y]=px({lat:userPos.lat,lng:userPos.lng});return x>-50&&x<W+50&&y>-50&&y<H+50?`<circle cx="${x}" cy="${y}" r="9" fill="#2D5BD3" stroke="#fff" stroke-width="3"><title>Lokasi Anda</title></circle>`:''})():'';
+ const [lx,ly]=px(S.stops[0]);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta skematis koridor Jalan Dr. Setiabudi dari Terminal Ledeng ke NHI" style="color:var(--ink)"><text x="16" y="28" font-size="13" fill="currentColor" opacity=".7">↑ Utara · skematis, posisi perkiraan</text>
+ <polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#9aa9a3" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/>${lines}
+ <g aria-hidden="true"><rect x="${lx+120}" y="${ly-30}" width="150" height="40" rx="8" fill="#F4B942"/><text x="${lx+130}" y="${ly-14}" font-size="12" font-weight="800" fill="#172B3A">USULAN SMART SHELTER</text><text x="${lx+130}" y="${ly+2}" font-size="12" fill="#172B3A">Bay 1 · Bay 2 · Bay 3</text></g>
+ ${mk}${user}</svg>`}
+let mapF=['03','05','15'],mapQ='',mapSel=null,userPos=null;
+PAGES.peta=()=>`<section class="band"><div class="wrap"><h1>Peta Trayek</h1><p class="mute">Koridor Jalan Dr. Setiabudi: Terminal Ledeng – UPI – Villa Isola – Cipaku – Gegerkalong – NHI.</p>
+<p class="note"><b>Ilustrasi konseptual.</b> Garis trayek menggambarkan konfigurasi riset, bukan data rute terverifikasi. Posisi titik adalah perkiraan dan belum diverifikasi. Tidak ada pelacakan GPS angkot langsung. Versi produksi memakai Leaflet + OpenStreetMap.</p>
+<div class="grid g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start" id="mapGrid">
+<div class="fig illus" id="mapFig">${mapSVG()}</div>
+<div class="card"><label for="mq">Cari lokasi</label><input id="mq" type="search" placeholder="mis. Isola" value="${esc(mapQ)}" autocomplete="off">
+<fieldset style="border:0;padding:0;margin:14px 0"><legend style="font-weight:700;margin-bottom:6px">Filter trayek</legend><div class="row">${S.pub.routes.map(r=>`<label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:600"><input type="checkbox" class="mf" value="${r.id}" ${mapF.includes(r.id)?'checked':''}> ${rb(r.id)}</label>`).join('')}</div></fieldset>
+<button class="btn y" id="nearBtn">HALTE TERDEKAT</button><div id="near" class="small" style="margin-top:8px" aria-live="polite"></div>
+<div id="stopInfo" style="margin-top:14px">${stopInfo(mapSel)}</div></div></div>
+<p class="small mute" style="margin-top:10px">Data peta: perkiraan koordinat titik referensi oleh tim riset. Tautan peta eksternal: © kontributor OpenStreetMap (openstreetmap.org/copyright).</p></div></section>`;
+function stopInfo(id){const s=S.stops.find(x=>x.id===id);if(!s)return'<p class="small mute">Pilih penanda di peta untuk melihat informasi lokasi.</p>';
+ return `<h3>${esc(s.name)}</h3><p class="small"><span class="tag">${s.type==='terminal'?'Terminal':'Titik referensi koridor'}</span> <span class="tag">Belum diverifikasi</span></p><p class="small"><b>Akses pejalan kaki:</b> ${esc(s.access)}</p><p class="small"><b>Trayek (konfigurasi riset):</b> ${S.pub.routes.map(r=>r.id).join(', ')}</p><a class="btn s o" href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=18/${s.lat}/${s.lng}" target="_blank" rel="noopener">Buka di OpenStreetMap</a>`}
+function bindMap(){const re=()=>{$('#mapFig').innerHTML=mapSVG();bindMk()};
+ $('#mq').oninput=e=>{mapQ=e.target.value;const f=S.stops.find(s=>mapQ&&s.name.toLowerCase().includes(mapQ.toLowerCase()));if(f){mapSel=f.id;$('#stopInfo').innerHTML=stopInfo(f.id)}re()};
+ $$('.mf').forEach(c=>c.onchange=()=>{mapF=$$('.mf').filter(x=>x.checked).map(x=>x.value);re()});
+ const bindMk=()=>$$('.mk').forEach(g=>{const f=()=>{mapSel=g.dataset.stop;$('#stopInfo').innerHTML=stopInfo(mapSel);re()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});bindMk();
+ $('#nearBtn').onclick=()=>nearest(r=>{$('#near').innerHTML=r;re()});
+ if(innerWidth<800)$('#mapGrid').style.gridTemplateColumns='minmax(0,1fr)'}
+const hav=(a,b)=>{const R=6371e3,t=x=>x*Math.PI/180;const dLa=t(b.lat-a.lat),dLo=t(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function nearest(cb){const manual=`Izin lokasi tidak tersedia. Pilih lokasi Anda secara manual: <select id="manualLoc" style="margin-top:6px"><option value="">— pilih —</option>${S.stops.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select>`;
+ const done=pos=>{userPos=pos;const l=S.stops.map(s=>({s,d:hav(pos,s)})).sort((a,b)=>a.d-b.d);cb(`<b>Titik terdekat:</b> ${esc(l[0].s.name)} (±${Math.round(l[0].d)} m garis lurus, posisi perkiraan).`)};
+ const fail=()=>{cb(manual);const m=$('#manualLoc');if(m)m.onchange=()=>{const s=S.stops.find(x=>x.id===m.value);if(s){mapSel=s.id;const si=$('#stopInfo');if(si)si.innerHTML=stopInfo(s.id);cb(`Titik dipilih: <b>${esc(s.name)}</b>.`)}}};
+ if(!navigator.geolocation)return fail();
+ cb('Meminta izin lokasi… Lokasi hanya dipakai di perangkat Anda dan tidak disimpan.');
+ try{navigator.geolocation.getCurrentPosition(p=>done({lat:p.coords.latitude,lng:p.coords.longitude}),fail,{timeout:8000})}catch(e){fail()}}
+
+PAGES.halte=()=>`<section class="band"><div class="wrap"><h1>Lokasi Halte</h1><p class="mute">Titik naik angkot di koridor Jalan Dr. Setiabudi. Belum ada halte yang diverifikasi sebagai halte resmi dalam prototipe ini.</p>
+<div class="card" style="margin-bottom:16px"><button class="btn y" id="nearBtn">HALTE TERDEKAT</button><div id="near" style="margin-top:10px" aria-live="polite"></div><p class="small mute" style="margin:8px 0 0">Lokasi Anda hanya diakses setelah Anda memberi izin, dan tidak dikirim ke server.</p></div>
+<div class="grid g3">${S.stops.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p class="small"><span class="tag">${s.type==='terminal'?'Terminal · lokasi usulan Smart Shelter':'Titik referensi'}</span> <span class="tag">Belum diverifikasi</span></p><p class="small"><b>Akses pejalan kaki:</b> ${esc(s.access)}</p><p class="small"><b>Boarding:</b> ${s.type==='terminal'?'Bay 1 (03), Bay 2 (05), Bay 3 (15) — usulan':NA}</p><a class="btn s o" href="https://www.openstreetmap.org/?mlat=${s.lat}&mlon=${s.lng}#map=18/${s.lat}/${s.lng}" target="_blank" rel="noopener">Arah di OpenStreetMap</a></div>`).join('')}</div>
+<p class="small mute" style="margin-top:12px">© kontributor OpenStreetMap untuk peta eksternal. Koordinat adalah perkiraan tim riset.</p></div></section>`;
+function bindHalte(){$('#nearBtn').onclick=()=>nearest(r=>$('#near').innerHTML=r)}
+
+/* board */
+function boardRows(n=12){const nm=nowMin();return day(today).trips.filter(t=>{const a=S.actual[t.id];return t.min>=nm-20&&!(a&&a.done)}).slice(0,n)}
+function boardHTML(){const rows=boardRows();return `<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2 style="margin:0">KEBERANGKATAN ANGKOT — TERMINAL LEDENG</h2><div class="small" style="color:#9fb3c0">Jadwal demonstrasi · bukan jadwal resmi · ${esc(AT.dayKind(S.pub,today).label)}</div></div><div class="clock t" data-clock></div></div>
+<div class="scroll"><table style="margin-top:12px;min-width:640px"><thead><tr><th>Trayek</th><th>Tujuan</th><th>Jadwal</th><th>Perkiraan keberangkatan</th><th>Boarding Bay</th><th>Status</th><th>Hitung mundur (jadwal)</th></tr></thead><tbody>
+${rows.map(t=>{const a=S.actual[t.id];return `<tr><td>${rb(t.route)}</td><td><b>${esc(R(t.route).from)}</b></td><td class="t"><b>${hm(t.min)}</b></td><td class="t">${a&&a.eta?hm(a.eta)+'<span class="unc">perkiraan operator</span>':'—'}</td><td><b>BAY ${t.bay}</b></td><td>${stHTML(t)}</td><td class="t cd" data-cd="${t.id}">${cdText(t)}</td></tr>`}).join('')||'<tr><td colspan="7">Tidak ada keberangkatan terjadwal tersisa hari ini.</td></tr>'}</tbody></table></div>
+${S.announcements[0]?`<p style="margin:14px 0 0;color:var(--y)"><b>Info:</b> <span style="color:#fff">${esc(S.announcements[0].text)}</span></p>`:''}
+<p class="small" style="color:#9fb3c0;margin:10px 0 0">Hitung mundur dihitung dari waktu jadwal. Status keberangkatan aktual hanya diperbarui oleh pengemudi/operator berwenang.</p>`}
+PAGES.papan=()=>`<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0;font-size:clamp(26px,3vw,36px)">Papan Keberangkatan</h1><button class="btn n" id="fsBtn">Mode layar penuh</button></div><div class="board" id="board">${boardHTML()}</div>
+<div class="card" style="margin-top:16px"><h3>Arti status</h3><div class="row">${STATUSES.map(s=>`<span class="st st-${s.replace(/ /g,'_')}">${s}</span>`).join('')}</div><p class="small mute" style="margin-top:10px">Angkot tidak otomatis dianggap berangkat ketika waktu jadwal lewat. Bila belum ada konfirmasi, papan menampilkan STATUS AKTUAL BELUM TERKONFIRMASI.</p></div></div></section>`;
+function bindPapan(){$('#fsBtn').onclick=async()=>{try{await $('#board').requestFullscreen()}catch(e){toast('Layar penuh tidak diizinkan di tampilan ini. Buka situs langsung di browser monitor shelter.')}}}
+
+/* shelter */
+let bay=null;
+PAGES.shelter=()=>{const b=bay;return `<section class="band" style="background:var(--n);color:#fff"><div class="wrap"><span class="tag y">USULAN — BELUM DIBANGUN</span><h1 style="color:#fff;margin-top:10px">KENALI SMART ANGKOT SHELTER</h1><p style="color:#d5e1e8">Konsep shelter keberangkatan terjadwal di Terminal Ledeng: tiga boarding bay, area tunggu, papan digital, dan panel surya.</p>
+<a class="btn y" href="https://www.openstreetmap.org/search?query=Terminal%20Ledeng%20Bandung" target="_blank" rel="noopener">Navigasi ke Terminal Ledeng</a> <span class="small" style="color:#d5e1e8">Hasil pencarian OpenStreetMap — periksa kembali lokasinya.</span></div></section>
+<section class="band"><div class="wrap grid g2" style="align-items:start"><div class="card"><h2 style="font-size:24px">Denah boarding bay (interaktif)</h2><p class="small mute">Pilih bay untuk melihat trayek yang ditugaskan.</p>
+<svg viewBox="0 0 600 420" role="group" aria-label="Denah usulan Smart Angkot Shelter" style="width:100%;height:auto;color:var(--ink)">
+<rect x="10" y="10" width="580" height="400" rx="18" fill="var(--soft)"/><rect x="40" y="40" width="520" height="90" rx="10" fill="#9fd0e6" opacity=".55"/><text x="56" y="66" font-size="15" font-weight="800" fill="currentColor">Atap panel surya (usulan)</text>
+<rect x="40" y="150" width="200" height="110" rx="10" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="56" y="176" font-size="15" font-weight="800" fill="currentColor">Area tunggu</text>${[0,1,2,3].map(i=>`<rect x="${58+i*44}" y="196" width="34" height="14" rx="3" fill="#8a6a3a"/>`).join('')}<text x="56" y="238" font-size="13" fill="currentColor">Kursi penumpang · papan digital</text>
+<rect x="250" y="150" width="70" height="40" rx="6" fill="#0b1620"/><text x="258" y="175" font-size="12" font-weight="800" fill="#F4B942">DISPLAY</text>
+<circle cx="560" cy="160" r="9" fill="#172B3A"/><text x="470" y="186" font-size="12" fill="currentColor">CCTV (konsep)</text>
+<path d="M40 300 L120 270 L120 300Z" fill="#9aa9a3"/><text x="40" y="320" font-size="13" fill="currentColor">Ramp akses</text>
+${[1,2,3].map(i=>{const r=S.pub.routes.find(x=>+x.bay===i);return `<g class="bay ${b===i?'sel':''}" tabindex="0" role="button" aria-pressed="${b===i}" data-bay="${i}" aria-label="Bay ${i}${r?', trayek '+r.id:''}"><rect x="${320+(i-1)*88}" y="200" width="76" height="150" rx="10" fill="${r?esc(r.color):'#888'}" stroke="var(--card)" stroke-width="3"/><text x="${358+(i-1)*88}" y="262" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">BAY ${i}</text><text x="${358+(i-1)*88}" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${r?r.id:'—'}</text></g>`}).join('')}
+<path d="M300 395 H580" stroke="currentColor" stroke-width="3" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="currentColor"/></marker></defs>
+<text x="300" y="384" font-size="13" fill="currentColor">Masuk ← jalur angkot → Keluar ke Jl. Dr. Setiabudi</text><text x="40" y="384" font-size="13" fill="currentColor">Sirkulasi pejalan kaki terpisah</text></svg>
+<div id="bayInfo" aria-live="polite">${bayInfo(b)}</div></div>
+<div class="card"><h2 style="font-size:24px">Render arsitektur</h2><p class="small mute">Render Blender proyek belum disertakan di prototipe ini. Anda dapat menampilkannya sementara dari perangkat Anda (tidak diunggah ke mana pun).</p><label for="rfile">Pilih gambar render</label><input type="file" id="rfile" accept="image/*"><div id="rprev" style="margin-top:12px"></div>
+<h3 style="margin-top:16px">Fasilitas usulan</h3><ul>${['Desain shelter terbuka dengan atap panel surya','Tiga boarding bay terjadwal','Area tunggu berkursi dan teduh','Papan keberangkatan digital','Ramp akses untuk kursi roda dan lansia','Konsep pemantauan CCTV','Pintu masuk dan keluar angkot terpisah','Sirkulasi pejalan kaki terpisah dari jalur kendaraan'].map(x=>`<li>${x} <span class="tag">usulan</span></li>`).join('')}</ul></div></div></section>`};
+function bayInfo(b){if(!b)return'<p class="small mute">Belum ada bay dipilih.</p>';const r=S.pub.routes.find(x=>+x.bay===b);if(!r)return`<p>Bay ${b}: belum ada trayek ditugaskan.</p>`;const nx=day(today).trips.filter(t=>t.bay===b&&t.min>=nowMin()).slice(0,3);
+ return `<h3>Bay ${b} — Trayek ${r.id} ${esc(r.name)}</h3><p class="small">Keberangkatan berikutnya (jadwal demonstrasi): <b class="t">${nx.map(t=>hm(t.min)).join(' · ')||'tidak ada lagi hari ini'}</b></p><a class="btn s" href="#trayek-${r.id}">Lihat jadwal trayek ${r.id}</a>`}
+function bindShelter(){$$('.bay').forEach(g=>{const f=()=>{bay=+g.dataset.bay;$$('.bay').forEach(x=>{x.classList.toggle('sel',x===g);x.setAttribute('aria-pressed',x===g)});$('#bayInfo').innerHTML=bayInfo(bay)};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $('#rfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('#rprev').innerHTML=`<img src="${u}" alt="Render arsitektur Smart Angkot Shelter Ledeng (usulan)" style="width:100%;border-radius:14px">`}}
+
+/* QR */
+let qrBase='';
+const QRT=()=>[['Situs utama','beranda'],['Papan keberangkatan Ledeng','papan'],...S.pub.routes.map(r=>['Jadwal trayek '+r.id,'trayek-'+r.id]),['Boarding Bay 1','bay-1'],['Boarding Bay 2','bay-2'],['Boarding Bay 3','bay-3'],['Formulir masukan','masukan']];
+function qrSVG(text){if(typeof qrcode!=='function')return'<div style="width:160px;height:160px;display:grid;place-items:center;font-size:12px;text-align:center">Pustaka QR belum termuat</div>';const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
+PAGES.qr=()=>{const base=qrBase.trim();const proto=!/^https:\/\/.+/.test(base);const url=h=>(base||'https://contoh-belum-dideploy.invalid/')+'#'+h;
+return `<section class="band"><div class="wrap"><h1>Kode QR &amp; Poster</h1><p class="mute">Kode QR menghubungkan shelter, terminal, dan angkot ke halaman jadwal tanpa login.</p>
+<div class="card"><label for="qb">Alamat situs publik (URL produksi, https)</label><input id="qb" type="url" placeholder="https://angkottepat.example.id/" value="${esc(base)}"><p class="small mute" style="margin:6px 0 0">Isi dengan URL deploy yang sudah diperiksa. Sebelum itu, semua kode berlabel PROTOTIPE.</p></div>
+${proto?'<p class="note"><b>PROTOTIPE</b> — kode QR belum menunjuk ke situs publik yang sudah dideploy. Jangan dicetak untuk dipasang.</p>':''}
+<div class="grid g4" style="margin-top:16px">${QRT().map(([l,h])=>`<div class="card" style="text-align:center"><div class="qrbox">${qrSVG(url(h))}</div><p style="margin:8px 0 2px"><b>${esc(l)}</b>${proto?' <span class="tag y">PROTOTIPE</span>':''}</p><code class="small">${esc(url(h))}</code><br><button class="btn s o" data-copy="${esc(url(h))}" style="margin-top:6px">Salin tautan</button></div>`).join('')}</div>
+<h2 style="margin-top:32px">Poster cetak</h2><p class="mute">Untuk Smart Angkot Shelter, Terminal Ledeng, papan informasi kampus, interior angkot berizin, dan ruang tunggu penumpang.</p>
+<div class="poster">${proto?'<span class="tag y">PROTOTIPE — JANGAN DIPASANG</span>':''}<h3 style="margin-top:10px">SCAN UNTUK CEK JADWAL ANGKOT</h3><div class="qrbox" style="margin:10px auto">${qrSVG(url('beranda'))}</div><p style="margin:10px auto;color:#e5f2ec">Ketahui jadwal keberangkatan, trayek, dan lokasi naik angkot secara mudah.</p><b>ANGKOTTEPAT — BANDUNG</b><p class="small" style="margin:6px auto 0;color:#cfe3d9">Berangkat Terjadwal, Perjalanan Lebih Nyaman. · Prototipe riset UPI</p></div>
+<p class="small mute" style="text-align:center">Cetak poster dari versi produksi (halaman /qr memiliki tombol cetak). Pratinjau ini tidak dapat mencetak langsung.</p></div></section>`};
+function bindQR(){$('#qb').onchange=e=>{qrBase=e.target.value;render()};bindCopy()}
+function bindCopy(){$$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);toast('Disalin.')}catch(e){toast('Tidak dapat menyalin otomatis. Pilih teks lalu salin manual.')}})}
+
+/* info */
+PAGES.info=()=>`<section class="band"><div class="wrap"><h1>Informasi Perjalanan</h1>
+<div class="grid g2" style="align-items:start"><div class="card"><h2 style="font-size:24px">Pengumuman layanan</h2>${S.announcements.length?S.announcements.map(a=>`<div style="border-top:1px solid var(--line);padding:10px 0"><span class="small mute">${esc(fmtTime(a.at))} · ${esc(a.by)}</span><br>${esc(a.text)}</div>`).join(''):'<p class="mute">Belum ada pengumuman.</p>'}</div>
+<div class="card"><h2 style="font-size:24px">Kondisi lalu lintas</h2>${S.traffic.length?S.traffic.slice(0,5).map(t=>`<div style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(t.loc)}</b>: ${esc(t.level)}<br><span class="small mute">Sumber: ${esc(t.src)} · diperbarui ${esc(fmtTime(t.at))} · input manual operator</span></div>`).join(''):'<p class="note">Data lalu lintas aktual belum tersedia.</p>'}
+<p class="small">Referensi resmi: <a href="https://pelindung.bandung.go.id/" target="_blank" rel="noopener">PELINDUNG Kota Bandung</a>. Situs ini tidak terhubung langsung ke CCTV dan tidak menampilkan simulasi sebagai pengamatan nyata.</p></div>
+<div class="card"><h2 style="font-size:24px">Notifikasi keberangkatan</h2><p class="small">Pilih trayek dan jadwal. Pengingat muncul 5 menit sebelum jadwal, saat jadwal berubah, saat angkot dikonfirmasi siap berangkat, atau saat ada penundaan.</p>
+<div class="row"><select id="nr" style="width:auto">${S.pub.routes.map(r=>`<option value="${r.id}">Trayek ${r.id}</option>`).join('')}</select><select id="nt" style="width:auto"></select><button class="btn s" id="nadd">Tambah</button></div>
+<div id="subs" style="margin-top:10px">${subsHTML()}</div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:10px"><input type="checkbox" id="nperm" ${P.notif?'checked':''}> Juga kirim notifikasi browser (minta izin)</label><p class="small mute">Tanpa data pribadi. Disimpan hanya di perangkat ini. Matikan kapan saja.</p></div>
+<div class="card"><h2 style="font-size:24px">Trayek favorit</h2>${P.fav.length?P.fav.map(id=>`<a href="#trayek-${id}" class="row" style="text-decoration:none;color:var(--ink);padding:6px 0">${rb(id)} ${esc((R(id)||{}).name)}</a>`).join(''):'<p class="mute">Belum ada. Simpan dari halaman trayek.</p>'}
+<h3 style="margin-top:14px">Akses offline</h3><p class="small">Jadwal terakhir tersimpan di perangkat ini: <b>${esc(fmtTime(S.savedAt))}</b>. Saat offline, versi produksi menampilkan jadwal tersimpan dengan label <i>informasi tersimpan</i>.</p>
+<div class="row"><a class="btn s o" href="#papan">Papan keberangkatan</a><a class="btn s o" href="#shelter">Smart Shelter</a><a class="btn s o" href="#qr">Kode QR</a></div></div></div></div></section>`;
+function subsHTML(){return P.subs.length?P.subs.map((s,i)=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0">${rb(s.route)} <span class="t">${esc(s.date)} ${esc(hm(s.min))}</span><button class="btn s o" data-unsub="${i}">Hapus</button></div>`).join(''):'<p class="small mute">Belum ada pengingat.</p>'}
+function bindInfo(){const fill=()=>{const r=$('#nr').value;$('#nt').innerHTML=day(today).trips.filter(t=>t.route===r&&t.min>nowMin()).map(t=>`<option value="${t.id}">${hm(t.min)}</option>`).join('')||'<option value="">Tidak ada lagi hari ini</option>'};
+ $('#nr').onchange=fill;fill();$('#nadd').onclick=()=>{if($('#nt').value)addSub($('#nt').value)};
+ $$('[data-unsub]').forEach(b=>b.onclick=()=>{P.subs.splice(+b.dataset.unsub,1);saveP();render()});
+ $('#nperm').onchange=async e=>{if(!e.target.checked){P.notif=false;saveP();return}
+  try{const r=await Notification.requestPermission();P.notif=r==='granted';if(!P.notif)toast('Izin notifikasi tidak diberikan. Pengingat tetap tampil di halaman ini.')}catch(err){P.notif=false;toast('Notifikasi browser tidak didukung di tampilan ini. Pengingat tampil di halaman.')}
+  e.target.checked=P.notif;saveP()}}
+function addSub(id){const t=day(today).trips.find(x=>x.id===id);if(!t)return;if(P.subs.some(s=>s.id===id))return toast('Pengingat sudah ada.');P.subs.push({id,route:t.route,date:t.date,min:t.min,last:(S.actual[id]||{}).status||'',sig:t.min,warned:false});saveP();toast('Pengingat dibuat untuk trayek '+t.route+' pukul '+hm(t.min)+'.');if(location.hash==='#info')render()}
+function notify(msg){toast(msg);if(P.notif)try{new Notification('AngkotTepat Bandung',{body:msg})}catch(e){}}
+function checkSubs(){let ch=false;P.subs.forEach(s=>{if(s.date!==today)return;const t=day(today).trips.find(x=>x.id===s.id);
+ if(!t){if(!s.gone){notify('Jadwal keberangkatan mengalami perubahan: trayek '+s.route+' pukul '+hm(s.min)+' tidak lagi ada di jadwal terbit.');s.gone=true;ch=true}return}
+ const d=t.min-nowMin();if(!s.warned&&d<=5&&d>0){notify('Angkot trayek '+s.route+' akan berangkat sesuai jadwal dalam 5 menit ('+hm(t.min)+', Bay '+t.bay+').');s.warned=true;ch=true}
+ const a=S.actual[s.id];const st=a?a.status:'';if(st!==s.last){if(st==='SIAP BERANGKAT')notify('Angkot trayek '+s.route+' pukul '+hm(t.min)+' telah dikonfirmasi siap berangkat.');if(st==='TERTUNDA'||st==='DIBATALKAN')notify('Terdapat penundaan pelayanan: trayek '+s.route+' pukul '+hm(t.min)+' — '+st+'.');s.last=st;ch=true}});
+ if(ch)saveP()}
+
+/* about / help / feedback / privacy */
+PAGES.tentang=()=>`<section class="band" style="background:var(--g);color:#fff"><div class="wrap"><span class="tag y">Prototipe penelitian universitas</span><h1 style="color:#fff;margin-top:10px">INOVASI TRANSPORTASI BERKELANJUTAN BANDUNG</h1><p style="color:#e5f2ec">Proyek inovasi mata kuliah Matematika, Sains, Teknologi, dan Rekayasa (MSTR), Universitas Pendidikan Indonesia, untuk koridor Jalan Dr. Setiabudi.</p></div></section>
+<section class="band"><div class="wrap"><div class="grid g4">${[['MATEMATIKA','Algoritma penjadwalan, perhitungan headway, kapasitas keberangkatan, dan statistik lalu lintas. H = selisih waktu keberangkatan dua angkot berurutan pada trayek yang sama; C = 60/H keberangkatan per jam (H dalam menit). Contoh: H = 6 menit → C = 10 keberangkatan/jam.'],['SAINS','Gerak kendaraan, percepatan, waktu tempuh, dan efisiensi energi transportasi. Mengurangi berhenti-jalan (stop-and-go) berpotensi menurunkan konsumsi bahan bakar.'],['TEKNOLOGI','Situs informasi transportasi publik, papan keberangkatan digital, kode QR, sistem basis data, dan pemantauan lalu lintas.'],['REKAYASA','Desain smart shelter, boarding bay, sirkulasi terminal, dan manajemen transportasi.']].map(([t,d])=>`<div class="card"><h3 style="color:var(--g)">${t}</h3><p class="small" style="margin:0">${d}</p></div>`).join('')}</div>
+<h2 style="margin-top:32px">Dimensi keberlanjutan</h2><div class="grid g3">${[['Sosial','Aksesibilitas, kenyamanan, keselamatan, dan kepastian jadwal.'],['Ekonomi','Efisiensi perjalanan dan operasional angkot.'],['Lingkungan','Potensi pengurangan waktu kendaraan berhenti dan konsumsi bahan bakar.']].map(([t,d])=>`<div class="card"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('')}</div>
+<div class="note"><b>Status proyek:</b> Situs ini adalah prototipe riset universitas sampai diadopsi secara resmi oleh operator transportasi atau otoritas terkait. Tidak ada dukungan resmi pemerintah yang dinyatakan atau tersirat. Simulasi lalu lintas Before–After proyek dapat ditautkan di sini setelah alamatnya tersedia.</div></div></section>`;
+PAGES.bantuan=()=>`<section class="band"><div class="wrap"><h1>Bantuan</h1><div class="grid g2" style="align-items:start">
+<div class="card"><h2 style="font-size:24px">Cara memakai</h2><ol><li>Di Beranda, pilih <b>lokasi keberangkatan</b> dan <b>tujuan</b>.</li><li>Atur tanggal dan jam, lalu tekan <b>CARI ANGKOT SEKARANG</b>.</li><li>Lihat jam berangkat, nomor trayek, dan <b>boarding bay</b>.</li><li>Datang ke bay sebelum jam berangkat. Pantau status di <a href="#papan">papan keberangkatan</a>.</li></ol>
+<h3>Pertanyaan umum</h3>${[['Apakah perlu daftar atau login?','Tidak. Jadwal bisa dilihat siapa saja tanpa akun dan tanpa memasang aplikasi.'],['Apakah jadwal ini resmi?','Belum. Ini jadwal demonstrasi dari prototipe riset UPI.'],['Mengapa tarif tertulis "Informasi belum tersedia"?','Kami hanya menampilkan tarif yang sudah diverifikasi dari sumber resmi.'],['Apa arti "STATUS AKTUAL BELUM TERKONFIRMASI"?','Jam jadwal sudah ada, tetapi pengemudi atau operator belum melaporkan keadaan sebenarnya.'],['Internet saya lambat.','Aktifkan Mode hemat data di bagian bawah halaman.']].map(([q,a])=>`<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="font-weight:700;cursor:pointer;min-height:32px">${q}</summary><p style="margin:8px 0 0">${a}</p></details>`).join('')}</div>
+<div class="card" id="fbCard">${fbForm()}</div></div></div></section>`;
+PAGES.masukan=()=>`<section class="band"><div class="wrap" style="max-width:720px"><h1>Kirim Masukan</h1><div class="card">${fbForm()}</div></div></section>`;
+const FBC=['Angkot tidak sesuai jadwal','Angkot berhenti sembarangan','Waktu tunggu terlalu lama','Halte kurang nyaman','Fasilitas kurang aksesibel','Informasi jadwal tidak akurat','Saran lainnya'];
+let fbOpened=0;
+function fbForm(){fbOpened=Date.now();return `<h2 style="font-size:24px">Masukan penumpang</h2><form id="fb" novalidate><label for="fc">Kategori</label><select id="fc" required><option value="">— pilih kategori —</option>${FBC.map(c=>`<option>${c}</option>`).join('')}</select>
+<label for="fr" style="margin-top:12px">Trayek terkait (opsional)</label><select id="fr"><option value="">Tidak spesifik</option>${S.pub.routes.map(r=>`<option value="${r.id}">Trayek ${r.id}</option>`).join('')}</select>
+<fieldset style="border:0;padding:0;margin:12px 0"><legend style="font-weight:700;margin-bottom:6px">Kepuasan Anda (1 = sangat tidak puas, 5 = sangat puas)</legend><div class="stars">${[1,2,3,4,5].map(i=>`<label><input type="radio" name="rt" value="${i}"> ${i}</label>`).join('')}</div></fieldset>
+<label for="fm">Komentar (opsional, maks. 500 karakter)</label><textarea id="fm" rows="4" maxlength="500"></textarea><p class="small mute" style="margin:4px 0">Jangan tulis nama, nomor telepon, atau data pribadi lain.</p>
+<div class="hp" aria-hidden="true"><label for="hpw">Situs web</label><input id="hpw" tabindex="-1" autocomplete="off"></div>
+<p id="fberr" class="small" style="color:#b3261e" role="alert"></p><button class="btn" type="submit">Kirim masukan</button></form>`}
+function bindFb(){const f=$('#fb');if(!f)return;f.onsubmit=e=>{e.preventDefault();const err=$('#fberr');const cat=$('#fc').value,rt=(f.querySelector('[name=rt]:checked')||{}).value,msg=$('#fm').value.trim();
+ if($('#hpw').value)return;if(!cat){err.textContent='Pilih kategori masukan.';$('#fc').focus();return}if(!rt){err.textContent='Pilih tingkat kepuasan 1–5.';return}
+ if(Date.now()-fbOpened<3000){err.textContent='Mohon tunggu sebentar sebelum mengirim.';return}
+ let last=0;try{last=+sessionStorage.getItem('fbLast')||0}catch(x){}if(Date.now()-last<60000){err.textContent='Anda baru saja mengirim masukan. Coba lagi dalam 1 menit.';return}
+ if(/(https?:\/\/|www\.)/i.test(msg)){err.textContent='Komentar tidak boleh berisi tautan.';return}
+ api('feedback.submit','',()=>S.feedback.unshift({id:Date.now(),at:Date.now(),cat,route:$('#fr').value,rating:+rt,msg}));try{sessionStorage.setItem('fbLast',Date.now())}catch(x){}
+ f.parentElement.innerHTML='<h2 style="font-size:24px">Terima kasih!</h2><p>Masukan Anda tersimpan dan hanya dapat dibaca pengelola berwenang. Data dipakai secara agregat untuk evaluasi layanan.</p><p class="small mute">Di prototipe ini, data tersimpan di perangkat ini saja.</p>'}}
+PAGES.privasi=()=>`<section class="band"><div class="wrap" style="max-width:820px"><h1>Privasi &amp; Ketentuan Layanan</h1><div class="card">
+<h3>Tanpa akun untuk penumpang</h3><p>Jadwal, peta, dan papan keberangkatan dapat diakses tanpa login dan tanpa data pribadi.</p>
+<h3>Data di perangkat Anda</h3><p>Trayek favorit, pengingat, dan mode hemat data disimpan hanya di browser Anda (penyimpanan lokal). Anda dapat menghapusnya dengan membersihkan data situs.</p>
+<h3>Lokasi</h3><p>Fitur Halte Terdekat meminta izin lokasi dari browser. Lokasi dipakai di perangkat untuk menghitung jarak dan tidak dikirim atau disimpan.</p>
+<h3>Masukan penumpang</h3><p>Kami hanya meminta kategori, rating, dan komentar opsional. Masukan hanya dapat dibaca pengelola berwenang dan dipakai secara agregat.</p>
+<h3>Status informasi</h3><p>Situs ini adalah prototipe riset Universitas Pendidikan Indonesia. Jadwal bersifat demonstrasi, bukan jadwal resmi, dan tidak menyatakan dukungan resmi pemerintah atau operator.</p>
+<h3>Data peta</h3><p>Tautan peta memakai OpenStreetMap © kontributor OpenStreetMap, lisensi ODbL.</p></div></div></section>`;
+
+/* ---------- driver portal ---------- */
+let drvTrip=null;
+PAGES.sopir=()=>{if(session.role!=='driver')return loginHTML('driver');const d=S.drivers.find(x=>x.id===session.id);const r=R(d.route);
+ const ts=day(today).trips.filter(t=>t.route===d.route&&t.min>=nowMin()-30&&!(S.actual[t.id]||{}).done).slice(0,8);
+ if(!drvTrip||!ts.find(t=>t.id===drvTrip))drvTrip=(ts.find(t=>t.veh===d.vehicle)||ts[0]||{}).id;const t=ts.find(x=>x.id===drvTrip);const a=t&&S.actual[t.id]||{};
+ const hist=S.history.filter(h=>h.driver===d.id).slice(0,10);
+ return `<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Portal Pengemudi</h1><button class="btn s o" id="logout">Keluar</button></div>
+ <div class="note" role="alert"><b>Keselamatan:</b> gunakan portal ini hanya saat kendaraan berhenti di terminal. Jangan memakai ponsel saat mengemudi.</div>
+ <div class="grid g2" style="align-items:start"><div class="card"><p class="small mute" style="margin:0">${esc(d.name)} · mode demo</p><div class="row" style="margin:8px 0">${rb(d.route)}<h2 style="margin:0;font-size:24px">${esc(r.name)}</h2></div>
+ <table><tbody><tr><th>Kendaraan</th><td>${esc(d.vehicle)} <span class="tag">demo</span></td></tr><tr><th>Trip dipilih</th><td><select id="dtrip">${ts.map(x=>`<option value="${x.id}" ${x.id===drvTrip?'selected':''}>${hm(x.min)} · Bay ${x.bay}${x.veh===d.vehicle?' · ditugaskan':''}</option>`).join('')}</select></td></tr>
+ ${t?`<tr><th>Jadwal berangkat</th><td class="t" style="font-size:28px;font-weight:800">${hm(t.min)} WIB</td></tr><tr><th>Boarding bay</th><td><b>Bay ${t.bay}</b></td></tr><tr><th>Hitung mundur (jadwal)</th><td class="t cd" style="color:var(--g)" data-cd="${t.id}">${cdText(t)}</td></tr><tr><th>Status layanan</th><td>${stHTML(t)}</td></tr>`:'<tr><td colspan="2">Tidak ada trip tersisa hari ini.</td></tr>'}</tbody></table>
+ ${t?`<label for="occ" style="margin-top:12px">Jumlah penumpang di dalam angkot</label><div class="row"><input id="occ" type="number" min="0" max="30" inputmode="numeric" value="${a.occ??''}" style="width:120px"><button class="btn s o" id="occBtn">Simpan</button></div>`:''}</div>
+ <div class="card"><h2 style="font-size:22px">Perbarui status</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+ ${[['arrive','Tiba di Terminal','n'],['MENUNGGU PENUMPANG','Siap Menerima Penumpang',''],['SIAP BERANGKAT','Siap Berangkat',''],['MENUNGGU JALUR AMAN','Menunggu Jalur Aman','y'],['TELAH BERANGKAT','Mulai Perjalanan',''],['done','Perjalanan Selesai','n'],['issue','Laporkan Kendala','r']].map(([k,l,c])=>`<button class="btn ${c}" data-dact="${k}" ${t?'':'disabled'} style="min-height:56px">${l}</button>`).join('')}</div>
+ <div id="issueBox" class="hidden" style="margin-top:12px"><label for="iss">Jenis kendala</label><select id="iss"><option>Kendaraan bermasalah</option><option>Kemacetan berat</option><option>Kecelakaan / insiden</option><option>Lainnya</option></select><label for="issn" style="margin-top:8px">Catatan singkat</label><input id="issn" maxlength="140"><button class="btn r s" id="issSend" style="margin-top:8px">Kirim laporan (status TERTUNDA)</button></div>
+ <h3 style="margin-top:18px">Riwayat keberangkatan</h3>${hist.length?`<table><tbody>${hist.map(h=>`<tr><td class="t">${esc(fmtTime(h.at).slice(-9))}</td><td>${esc(h.text)}</td></tr>`).join('')}</tbody></table>`:'<p class="small mute">Belum ada riwayat.</p>'}</div></div></div></section>`};
+function bindSopir(){if(session.role!=='driver')return bindLogin();const d=S.drivers.find(x=>x.id===session.id);$('#logout').onclick=logout;
+ const ds=$('#dtrip');if(ds)ds.onchange=()=>{drvTrip=ds.value;render()};
+ const ob=$('#occBtn');if(ob)ob.onclick=()=>{const v=+$('#occ').value;if(!(v>=0&&v<=30))return toast('Isi angka 0–30.');setTrip(drvTrip,{occ:v},'Penumpang '+v)};
+ $$('[data-dact]').forEach(b=>b.onclick=()=>{const k=b.dataset.dact;
+  if(k==='arrive'){api('trip.status','Tiba di terminal '+d.vehicle,()=>S.history.unshift({at:Date.now(),driver:d.id,text:'Tiba di Terminal Ledeng ('+d.vehicle+')'}));toast('Kedatangan dicatat.');return render()}
+  if(k==='issue'){$('#issueBox').classList.toggle('hidden');return}
+  if(k==='done'){setTrip(drvTrip,{done:true,doneAt:Date.now()},'Perjalanan selesai');return}
+  setTrip(drvTrip,{status:k,...(k==='TELAH BERANGKAT'?{actualAt:Date.now()}:{})},k)});
+ const is=$('#issSend');if(is)is.onclick=()=>{const txt=$('#iss').value+($('#issn').value?': '+$('#issn').value:'');setTrip(drvTrip,{status:'TERTUNDA',note:txt},'Kendala: '+txt);api('trip.status','Laporan kendala',()=>S.issues.unshift({at:Date.now(),trip:drvTrip,driver:d.id,text:txt,open:true}))}}
+function setTrip(id,patch,label){const t=day(today).trips.find(x=>x.id===id);if(!t)return toast('Trip tidak ditemukan.');
+ if(session.role==='driver'){const d=S.drivers.find(x=>x.id===session.id);if(d.route!==t.route){toast('Akses ditolak: trip bukan trayek Anda.');return}}
+ api(session.role==='admin'?'trip.confirm':'trip.status',t.route+' '+hm(t.min)+' → '+label,()=>{const prev=S.actual[id]||{status:'TERJADWAL'};S.actual[id]={...prev,...patch,at:Date.now(),by:session.name,confirmed:session.role==='admin'?true:(patch.status?false:prev.confirmed||false)};
+  S.history.unshift({at:Date.now(),driver:session.id||'admin',text:'Trayek '+t.route+' '+hm(t.min)+': '+label});S.history=S.history.slice(0,300)});
+ toast('Status diperbarui: '+label);render()}
+
+/* ---------- login (demo) ---------- */
+function loginHTML(want){return `<section class="band"><div class="wrap" style="max-width:640px"><h1>${want==='driver'?'Portal Pengemudi':'Dasbor Pengelola'}</h1><div class="card">
+<p class="note"><b>Mode demo.</b> Di pratinjau ini peran dipilih tanpa kata sandi agar alur dapat diuji. Versi produksi memakai Supabase Auth (email + kata sandi), dan izin ditegakkan di server melalui Row Level Security.</p>
+${want==='driver'?S.drivers.map(d=>`<button class="btn" data-login="driver:${d.id}" style="width:100%;margin-bottom:8px">Masuk sebagai ${esc(d.name)}</button>`).join(''):`<button class="btn n" data-login="admin:adm" style="width:100%">Masuk sebagai Pengelola Terminal (demo)</button>`}
+<p class="small mute" style="margin-top:10px">Penumpang tidak perlu masuk. <a href="#beranda">Kembali ke beranda</a>.</p></div></div></section>`}
+function bindLogin(){$$('[data-login]').forEach(b=>b.onclick=()=>{const[role,id]=b.dataset.login.split(':');session=role==='admin'?{role,id,name:'Pengelola Terminal (demo)'}:{role,id,name:S.drivers.find(x=>x.id===id).name};toast('Masuk sebagai '+session.name);render()})}
+function logout(){session={role:'public',name:'Publik'};toast('Anda telah keluar.');render()}
+
+/* ---------- admin ---------- */
+let atab='ringkas',algoOut=null;
+const ATABS=[['ringkas','Ringkasan'],['trip','Keberangkatan hari ini'],['trayek','Trayek & jadwal'],['kalender','Kalender layanan'],['algo','Algoritma'],['halte','Halte'],['armada','Armada'],['umum','Pengumuman & lalu lintas'],['masukan','Masukan'],['audit','Log audit'],['ekspor','Ekspor']];
+PAGES.admin=()=>{if(session.role!=='admin')return loginHTML('admin');
+ return `<section class="band"><div class="wrap"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Dasbor Pengelola</h1><button class="btn s o" id="logout">Keluar</button></div>
+ ${S.draft?`<div class="note"><b>Ada usulan jadwal belum diterbitkan.</b> Jadwal terbit hari ini: ${day(today).trips.length} keberangkatan · usulan: ${day(today,S.draft).trips.length}. Perubahan besar perlu persetujuan operator sebelum terbit.<div class="row" style="margin-top:8px"><button class="btn s" id="pubBtn">Setujui &amp; terbitkan</button><button class="btn s o" id="dropBtn">Buang usulan</button></div></div>`:`<p class="small mute">Jadwal terbit versi ${S.pub.version} · ${esc(fmtTime(S.pub.publishedAt))}</p>`}
+ <div class="tabs" role="tablist">${ATABS.map(([k,l])=>`<button role="tab" aria-selected="${atab===k}" data-tab="${k}">${l}</button>`).join('')}</div><div class="card" role="tabpanel">${ADM[atab]()}</div></div></section>`};
+const cfgD=()=>S.draft||(S.draft=JSON.parse(JSON.stringify(S.pub)));
+const ADM={};
+ADM.ringkas=()=>{const g=day(today);const ids=new Set(g.trips.map(t=>t.id));const acts=Object.entries(S.actual).filter(([k])=>ids.has(k)).map(([,v])=>v);
+ const cnt=s=>acts.filter(a=>a.status===s).length;const dep=Object.entries(S.actual).filter(([k,v])=>ids.has(k)&&v.actualAt&&v.confirmed);
+ const delays=dep.map(([k,v])=>{const t=g.trips.find(x=>x.id===k);return(wib(v.actualAt).getUTCHours()*60+wib(v.actualAt).getUTCMinutes())-t.min});
+ const fb=S.feedback;const avg=fb.length?(fb.reduce((s,f)=>s+f.rating,0)/fb.length).toFixed(1):'—';
+ return `<h2 style="font-size:22px">Statistik operasional hari ini</h2><p class="small mute">Dihitung dari data yang tercatat di sistem. Belum ada data = nol.</p><div class="grid g4">${[['Keberangkatan terjadwal',g.trips.length],['Berangkat terkonfirmasi',dep.length],['Rata-rata selisih dari jadwal',delays.length?(delays.reduce((a,b)=>a+b,0)/delays.length).toFixed(1)+' mnt':'Belum ada data'],['Tertunda',cnt('TERTUNDA')],['Dibatalkan',cnt('DIBATALKAN')],['Kendala terbuka',S.issues.filter(i=>i.open).length],['Masukan penumpang',fb.length],['Rata-rata kepuasan',avg]].map(([l,v])=>`<div class="card" style="padding:14px"><div class="small mute">${l}</div><div class="kpi t">${esc(v)}</div></div>`).join('')}</div>
+ ${g.notes.length?`<h3 style="margin-top:16px">Catatan penjadwalan</h3>${g.notes.map(n=>`<p class="note">${esc(n)}</p>`).join('')}`:''}${g.conf.length?`<p class="note">${g.conf.length} bentrok boarding bay terdeteksi.</p>`:''}
+ ${S.issues.filter(i=>i.open).length?`<h3>Laporan kendala</h3>${S.issues.filter(i=>i.open).map((i,k)=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0;justify-content:space-between"><span>${esc(i.trip.split('_').slice(1).join(' '))} · ${esc(i.text)}</span><button class="btn s o" data-closeiss="${S.issues.indexOf(i)}">Tandai selesai</button></div>`).join('')}`:''}`};
+ADM.trip=()=>{const ts=day(today).trips.filter(t=>t.min>=nowMin()-60).slice(0,30);return `<h2 style="font-size:22px">Keberangkatan hari ini</h2><p class="small mute">Bedakan: <b>jadwal terbit</b> (kolom Jadwal) · <b>dilaporkan pengemudi</b> · <b>dikonfirmasi operator</b>.</p>
+ <table class="stack"><thead><tr><th>Jadwal</th><th>Trayek</th><th>Kendaraan</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${ts.map(t=>{const a=S.actual[t.id]||{};return `<tr><td class="t"><b>${hm(t.min)}</b> · Bay ${t.bay}</td><td>${rb(t.route)}</td><td>${esc(t.veh||'Belum ditugaskan')}${a.occ!=null?'<br><span class="small mute">'+a.occ+' penumpang</span>':''}</td><td>${stHTML(t)}${a.actualAt?'<span class="unc">Aktual: '+esc(fmtTime(a.actualAt).slice(-9))+'</span>':''}</td>
+ <td><div class="row"><button class="btn s" data-conf="${t.id}">Konfirmasi berangkat</button><select data-st="${t.id}" aria-label="Ubah status ${hm(t.min)}" style="width:auto"><option value="">Ubah status…</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select><input type="number" min="1" max="120" placeholder="Tunda mnt" data-delay="${t.id}" style="width:110px" aria-label="Penundaan menit"></div></td></tr>`}).join('')}</tbody></table>`};
+ADM.trayek=()=>{const c=S.draft||S.pub;return `<h2 style="font-size:22px">Trayek &amp; jadwal (draf)</h2><p class="small mute">Perubahan masuk ke draf usulan dan baru tampil ke publik setelah diterbitkan.</p>
+ ${c.routes.map((r,i)=>`<fieldset class="card" style="margin-bottom:12px"><legend>${rb(r.id)} <b>${esc(r.name)}</b></legend><div class="grid g4">
+ ${[['name','Nama trayek','text'],['from','Titik awal','text'],['start','Mulai operasi','time'],['end','Akhir operasi','time'],['offset','Offset (menit)','number'],['bay','Boarding bay','number'],['cycle','Waktu putar (menit, opsional)','number'],['fare','Tarif resmi (kosongkan bila belum terverifikasi)','text'],['fareSrc','Sumber tarif resmi','text'],['status','Status layanan','text'],['color','Warna identifikasi','color']].map(([k,l,ty])=>`<div><label for="r${i}${k}">${l}</label><input id="r${i}${k}" type="${ty}" data-r="${i}" data-k="${k}" value="${esc(r[k])}"></div>`).join('')}
+ ${['peak','normal','low'].map(k=>`<div><label for="r${i}h${k}">H ${PLABEL[k].toLowerCase()} (menit)</label><input id="r${i}h${k}" type="number" min="1" max="60" data-r="${i}" data-hw="${k}" value="${r.hw[k]}"></div>`).join('')}
+ <div><label style="display:flex;gap:8px;align-items:center;margin-top:30px"><input type="checkbox" data-r="${i}" data-k="active" ${r.active?'checked':''}> Trayek aktif</label></div></div></fieldset>`).join('')}
+ <button class="btn s o" id="addRoute">+ Tambah trayek</button>
+ <h3 style="margin-top:18px">Periode operasi</h3><table><thead><tr><th>Jenis</th><th>Mulai</th><th>Selesai</th></tr></thead><tbody>${c.periods.map((p,i)=>`<tr><td><select data-p="${i}" data-pk="k">${Object.keys(PLABEL).map(k=>`<option value="${k}" ${p.k===k?'selected':''}>${PLABEL[k]}</option>`).join('')}</select></td><td><input type="time" data-p="${i}" data-pk="a" value="${p.a}"></td><td><input type="time" data-p="${i}" data-pk="b" value="${p.b}"></td></tr>`).join('')}</tbody></table>
+ <div class="row" style="margin-top:10px"><label for="mbg" style="margin:0">Jarak minimum antar keberangkatan di bay yang sama (menit)</label><input id="mbg" type="number" min="1" max="10" value="${c.minBayGap}" style="width:90px"></div>`};
+ADM.kalender=()=>{const c=S.draft||S.pub;return `<h2 style="font-size:22px">Kalender layanan (draf)</h2>
+ <label for="wm">Pola akhir pekan &amp; hari libur</label><select id="wm" style="max-width:420px"><option value="normal" ${c.weekendMode==='normal'?'selected':''}>Jam sibuk memakai interval normal</option><option value="low" ${c.weekendMode==='low'?'selected':''}>Seluruh hari memakai interval permintaan rendah</option></select>
+ <h3 style="margin-top:16px">Hari libur</h3><div class="row"><input type="date" id="hd" style="width:auto"><input id="hl" placeholder="Nama hari libur" style="width:auto"><button class="btn s" id="hadd">Tambah</button></div>${c.holidays.map((h,i)=>`<div class="row" style="padding:6px 0">${esc(h.date)} — ${esc(h.label)} <button class="btn s o" data-hdel="${i}">Hapus</button></div>`).join('')||'<p class="small mute">Belum ada.</p>'}
+ <h3 style="margin-top:16px">Layanan khusus / pengecualian</h3><div class="row"><input type="date" id="ed" style="width:auto"><select id="er" style="width:auto"><option value="">Semua trayek</option>${c.routes.map(r=>`<option value="${r.id}">Trayek ${r.id}</option>`).join('')}</select><input id="en" placeholder="Keterangan" style="width:auto"><button class="btn s" id="eadd">Tiadakan layanan</button></div>${c.exceptions.map((e,i)=>`<div class="row" style="padding:6px 0">${esc(e.date)} · ${e.route?'Trayek '+esc(e.route):'Semua'} · ${esc(e.note)} <button class="btn s o" data-edel="${i}">Hapus</button></div>`).join('')||'<p class="small mute">Belum ada.</p>'}`};
+ADM.algo=()=>{const c=S.draft||S.pub;return `<h2 style="font-size:22px">Algoritma penjadwalan</h2><p>H = selisih waktu keberangkatan dua angkot berurutan pada trayek yang sama (menit). C = 60/H = kapasitas keberangkatan teoretis per jam.</p>
+ <table class="stack"><thead><tr><th>Trayek</th><th>Periode</th><th>H</th><th>C = 60/H</th><th>Armada tersedia</th><th>Armada dibutuhkan</th></tr></thead><tbody>${c.routes.flatMap(r=>['peak','normal','low'].map(k=>{const fl=S.fleet.filter(v=>v.route===r.id&&v.avail).length;const need=+r.cycle>0?Math.ceil(+r.cycle/r.hw[k]):null;return `<tr><td>${rb(r.id)}</td><td>${PLABEL[k]}</td><td>${r.hw[k]} mnt</td><td>${capacity(r.hw[k]).toFixed(1)}/jam</td><td>${fl}</td><td>${need==null?'Isi waktu putar':need+(need>fl?' ⚠ kurang':' ✓')}</td></tr>`})).join('')}</tbody></table>
+ <h3 style="margin-top:18px">Mode</h3><div class="row"><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="radio" name="am" value="fixed" ${c.mode!=='adaptive'?'checked':''}> FIXED HEADWAY — interval tetap</label><label style="display:flex;gap:8px;align-items:center;margin:0"><input type="radio" name="am" value="adaptive" ${c.mode==='adaptive'?'checked':''}> ADAPTIVE HEADWAY — disesuaikan data terverifikasi</label></div>
+ <div class="card" style="margin-top:12px"><h3>Usulan headway adaptif</h3><p class="small mute">Masukkan permintaan penumpang terverifikasi (mis. hasil survei) untuk satu trayek dan periode. Hasil menjadi draf yang wajib disetujui.</p>
+ <div class="grid g4"><div><label for="ar">Trayek</label><select id="ar">${c.routes.map(r=>`<option value="${r.id}">${r.id}</option>`).join('')}</select></div><div><label for="ap">Periode</label><select id="ap">${Object.keys(PLABEL).map(k=>`<option value="${k}">${PLABEL[k]}</option>`).join('')}</select></div>
+ <div><label for="ad">Permintaan (penumpang/jam)</label><input id="ad" type="number" min="0"></div><div><label for="as">Kapasitas kursi per angkot</label><input id="as" type="number" min="1"></div><div><label for="al">Target faktor muat</label><input id="al" type="number" step="0.05" min="0.3" max="1" value="0.8"></div><div><label for="amin">H minimum</label><input id="amin" type="number" value="4"></div><div><label for="amax">H maksimum</label><input id="amax" type="number" value="15"></div></div>
+ <button class="btn s" id="acalc" style="margin-top:10px">Hitung usulan</button><div id="aout" style="margin-top:10px">${algoOut||''}</div></div>`};
+ADM.halte=()=>`<h2 style="font-size:22px">Halte &amp; titik referensi</h2><p class="small mute">Perubahan langsung berlaku (data lokasi). Tandai sumber verifikasi di kolom akses bila ada.</p>
+ <table class="stack"><thead><tr><th>Nama</th><th>Lintang</th><th>Bujur</th><th>Akses pejalan kaki</th></tr></thead><tbody>${S.stops.map((s,i)=>`<tr><td><input data-s="${i}" data-sk="name" value="${esc(s.name)}" aria-label="Nama"></td><td><input data-s="${i}" data-sk="lat" type="number" step="0.0001" value="${s.lat}" aria-label="Lintang"></td><td><input data-s="${i}" data-sk="lng" type="number" step="0.0001" value="${s.lng}" aria-label="Bujur"></td><td><input data-s="${i}" data-sk="access" value="${esc(s.access)}" aria-label="Akses"></td></tr>`).join('')}</tbody></table>`;
+ADM.armada=()=>`<h2 style="font-size:22px">Ketersediaan armada (demo)</h2><div class="row" style="margin-bottom:10px"><input id="vid" placeholder="ID kendaraan" style="width:auto"><select id="vr" style="width:auto">${S.pub.routes.map(r=>`<option>${r.id}</option>`).join('')}</select><button class="btn s" id="vadd">Tambah kendaraan</button></div>
+ <div class="grid g4">${S.fleet.map((v,i)=>`<label class="card" style="display:flex;gap:10px;align-items:center;padding:12px;margin:0"><input type="checkbox" data-v="${i}" ${v.avail?'checked':''}> ${rb(v.route)} ${esc(v.id)}</label>`).join('')}</div>`;
+ADM.umum=()=>`<h2 style="font-size:22px">Pengumuman layanan</h2><textarea id="annT" rows="2" maxlength="240" placeholder="Tulis pengumuman untuk penumpang"></textarea><button class="btn s" id="annB" style="margin-top:8px">Terbitkan pengumuman</button>
+ ${S.announcements.map((a,i)=>`<div class="row" style="border-top:1px solid var(--line);padding:8px 0;justify-content:space-between"><span>${esc(a.text)} <span class="small mute">${esc(fmtTime(a.at))}</span></span><button class="btn s o" data-adel="${i}">Hapus</button></div>`).join('')}
+ <h2 style="font-size:22px;margin-top:20px">Status lalu lintas manual</h2><p class="small mute">Hanya isi dari pengamatan nyata atau sumber resmi. Cantumkan sumber.</p><div class="grid g4"><div><label for="tl">Lokasi</label><input id="tl" value="Pintu keluar Terminal Ledeng"></div><div><label for="tv">Kondisi</label><select id="tv"><option>Lancar</option><option>Padat</option><option>Macet</option><option>Antrean di pintu keluar</option></select></div><div><label for="ts">Sumber</label><input id="ts" placeholder="mis. pengamatan petugas"></div></div><button class="btn s" id="tB" style="margin-top:8px">Simpan pengamatan</button>`;
+ADM.masukan=()=>{api('feedback.read','',()=>0);const fb=S.feedback;const by={};fb.forEach(f=>by[f.cat]=(by[f.cat]||0)+1);const mx=Math.max(1,...Object.values(by));
+ return `<h2 style="font-size:22px">Masukan penumpang (privat)</h2>${fb.length?`<h3>Agregat per kategori</h3>${FBC.map(c=>`<div style="display:grid;grid-template-columns:minmax(0,14em) 1fr 3em;gap:8px;align-items:center;margin:4px 0"><span class="small">${c}</span><div style="background:var(--soft);border-radius:6px;height:14px"><div style="width:${(by[c]||0)/mx*100}%;height:100%;background:var(--g);border-radius:6px"></div></div><b class="t" style="text-align:right">${by[c]||0}</b></div>`).join('')}
+ <h3 style="margin-top:14px">Daftar</h3><table class="stack"><thead><tr><th>Waktu</th><th>Kategori</th><th>Trayek</th><th>Rating</th><th>Komentar</th></tr></thead><tbody>${fb.map(f=>`<tr><td>${esc(fmtTime(f.at))}</td><td>${esc(f.cat)}</td><td>${esc(f.route||'—')}</td><td>${f.rating}/5</td><td>${esc(f.msg||'—')}</td></tr>`).join('')}</tbody></table>`:'<p class="mute">Belum ada masukan.</p>'}`};
+ADM.audit=()=>`<h2 style="font-size:22px">Log audit</h2><table class="stack"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Peran</th><th>Aksi</th><th>Detail</th></tr></thead><tbody>${S.audit.slice(0,100).map(a=>`<tr><td>${esc(fmtTime(a.at))}</td><td>${esc(a.who)}</td><td>${esc(a.role)}</td><td>${esc(a.act)}</td><td>${esc(a.detail)}</td></tr>`).join('')||'<tr><td colspan="5">Belum ada perubahan.</td></tr>'}</tbody></table>`;
+ADM.ekspor=()=>{const g=day(today);const csv=['tanggal,trayek,jadwal,bay,kendaraan,status,dikonfirmasi,waktu_aktual'].concat(g.trips.map(t=>{const a=S.actual[t.id]||{};return [t.date,t.route,hm(t.min),t.bay,t.veh||'',a.status||'TERJADWAL',a.confirmed?'ya':'tidak',a.actualAt?fmtTime(a.actualAt):''].join(',')})).join('\n');
+ return `<h2 style="font-size:22px">Ekspor data jadwal &amp; layanan</h2><p class="small mute">Unduhan file tidak tersedia di pratinjau. Salin CSV berikut (versi produksi menyediakan unduhan CSV/JSON).</p><textarea id="csv" rows="10" readonly style="font-family:monospace;font-size:13px">${esc(csv)}</textarea><button class="btn s" data-copy="${esc(csv)}" style="margin-top:8px">Salin CSV</button>
+ <button class="btn s o" id="resetDemo" style="margin-top:8px">Atur ulang data demo</button>`};
+function bindAdmin(){if(session.role!=='admin')return bindLogin();$('#logout').onclick=logout;
+ $$('[data-tab]').forEach(b=>b.onclick=()=>{atab=b.dataset.tab;render()});
+ const pb=$('#pubBtn');if(pb)pb.onclick=()=>{const old=S.pub;api('config.publish','Terbitkan jadwal v'+(old.version+1),()=>{S.pub={...S.draft,version:old.version+1,publishedAt:Date.now()};S.pub.routes.forEach(r=>r.updated=today);S.draft=null});toast('Jadwal diterbitkan.');render()};
+ const db=$('#dropBtn');if(db)db.onclick=()=>{api('config.draft','Buang draf',()=>S.draft=null);render()};
+ const draftSet=(desc,fn)=>{api('config.draft',desc,()=>{cfgD();fn(S.draft)});render()};
+ $$('[data-r]').forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.r;if(inp.dataset.hw){const v=+inp.value;if(!(v>=1&&v<=60))return toast('Headway harus 1–60 menit.');draftSet('Trayek '+S.draft?.routes?.[i]?.id+' H '+inp.dataset.hw+' = '+v,c=>c.routes[i].hw[inp.dataset.hw]=v);return}
+  const k=inp.dataset.k;let v=inp.type==='checkbox'?inp.checked:inp.value;if(['offset','bay'].includes(k))v=+v;if(k==='start'||k==='end'){if(!/^\d\d:\d\d$/.test(v))return toast('Format jam tidak valid.')}
+  draftSet('Trayek #'+(i+1)+' '+k+' = '+v,c=>c.routes[i][k]=v)});
+ $$('[data-p]').forEach(inp=>inp.onchange=()=>draftSet('Periode '+inp.dataset.p+' '+inp.dataset.pk+' = '+inp.value,c=>c.periods[+inp.dataset.p][inp.dataset.pk]=inp.value));
+ const mb=$('#mbg');if(mb)mb.onchange=()=>draftSet('Jarak min bay = '+mb.value,c=>c.minBayGap=+mb.value);
+ const ar=$('#addRoute');if(ar)ar.onclick=()=>draftSet('Tambah trayek',c=>{const n=String(c.routes.length+90);c.routes.push({id:n,name:'Trayek baru',from:'Titik awal',to:'Ledeng',color:'#6b7280',bay:4,offset:6,start:'06:00',end:'20:00',hw:{peak:6,normal:10,low:15},cycle:'',fare:'',fareSrc:'',status:'Draf',updated:today,active:false})});
+ const wm=$('#wm');if(wm){wm.onchange=()=>draftSet('Pola akhir pekan = '+wm.value,c=>c.weekendMode=wm.value);
+  $('#hadd').onclick=()=>{const d=$('#hd').value,l=$('#hl').value.trim();if(!d||!l)return toast('Isi tanggal dan nama hari libur.');draftSet('Libur '+d,c=>c.holidays.push({date:d,label:l}))};
+  $('#eadd').onclick=()=>{const d=$('#ed').value;if(!d)return toast('Isi tanggal.');draftSet('Pengecualian '+d,c=>c.exceptions.push({date:d,route:$('#er').value,mode:'none',note:$('#en').value.trim()||'Layanan ditiadakan'}))};
+  $$('[data-hdel]').forEach(b=>b.onclick=()=>draftSet('Hapus libur',c=>c.holidays.splice(+b.dataset.hdel,1)));$$('[data-edel]').forEach(b=>b.onclick=()=>draftSet('Hapus pengecualian',c=>c.exceptions.splice(+b.dataset.edel,1)))}
+ $$('[name=am]').forEach(r=>r.onchange=()=>draftSet('Mode = '+r.value,c=>c.mode=r.value));
+ const ac=$('#acalc');if(ac)ac.onclick=()=>{const r=(S.draft||S.pub).routes.find(x=>x.id===$('#ar').value);const fl=S.fleet.filter(v=>v.route===r.id&&v.avail).length;const p=$('#ap').value;
+  const o=adaptive({demand:$('#ad').value,seats:$('#as').value,load:$('#al').value,hmin:$('#amin').value,hmax:$('#amax').value,cycle:r.cycle,fleet:fl});
+  algoOut=o.h?`<p><b>Usulan H = ${o.h} menit</b> (C = ${capacity(o.h).toFixed(1)}/jam) untuk trayek ${r.id}, ${PLABEL[p].toLowerCase()}. Saat ini: ${r.hw[p]} menit.</p><ul class="small">${o.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><button class="btn s" id="aapply" data-h="${o.h}" data-r="${r.id}" data-p="${p}">Masukkan ke draf</button>`:`<p class="note">${esc(o.why.join(' '))}</p>`;
+  $('#aout').innerHTML=algoOut;const ap=$('#aapply');if(ap)ap.onclick=()=>{algoOut=null;draftSet('Adaptif: trayek '+ap.dataset.r+' '+ap.dataset.p+' H = '+ap.dataset.h,c=>{c.routes.find(x=>x.id===ap.dataset.r).hw[ap.dataset.p]=+ap.dataset.h;c.mode='adaptive'})}};
+ $$('[data-conf]').forEach(b=>b.onclick=()=>setTrip(b.dataset.conf,{status:'TELAH BERANGKAT',actualAt:Date.now()},'Keberangkatan dikonfirmasi'));
+ $$('[data-st]').forEach(s=>s.onchange=()=>{if(s.value)setTrip(s.dataset.st,{status:s.value},s.value)});
+ $$('[data-delay]').forEach(inp=>inp.onchange=()=>{const v=+inp.value;if(!(v>0&&v<=120))return;const t=day(today).trips.find(x=>x.id===inp.dataset.delay);setTrip(t.id,{status:'TERTUNDA',eta:t.min+v},'Tertunda '+v+' menit')});
+ $$('[data-closeiss]').forEach(b=>b.onclick=()=>{api('trip.confirm','Tutup kendala',()=>S.issues[+b.dataset.closeiss].open=false);render()});
+ $$('[data-s]').forEach(inp=>inp.onchange=()=>{const i=+inp.dataset.s,k=inp.dataset.sk;let v=inp.value;if(k==='lat'||k==='lng'){v=+v;if(!isFinite(v))return}api('stop.write','Halte '+S.stops[i].id+' '+k+' = '+v,()=>S.stops[i][k]=v);toast('Disimpan.')});
+ $$('[data-v]').forEach(c=>c.onchange=()=>{api('fleet.write',S.fleet[+c.dataset.v].id+' tersedia = '+c.checked,()=>S.fleet[+c.dataset.v].avail=c.checked);render()});
+ const va=$('#vadd');if(va)va.onclick=()=>{const id=$('#vid').value.trim();if(!id||S.fleet.some(v=>v.id===id))return toast('ID kosong atau sudah ada.');api('fleet.write','Tambah '+id,()=>S.fleet.push({id,route:$('#vr').value,avail:true}));render()};
+ const an=$('#annB');if(an)an.onclick=()=>{const t=$('#annT').value.trim();if(!t)return;api('ann.write','Pengumuman: '+t,()=>S.announcements.unshift({at:Date.now(),text:t,by:session.name}));render()};
+ $$('[data-adel]').forEach(b=>b.onclick=()=>{api('ann.write','Hapus pengumuman',()=>S.announcements.splice(+b.dataset.adel,1));render()});
+ const tb=$('#tB');if(tb)tb.onclick=()=>{const src=$('#ts').value.trim();if(!src)return toast('Cantumkan sumber data.');api('traffic.write','Lalu lintas '+$('#tl').value,()=>S.traffic.unshift({at:Date.now(),loc:$('#tl').value,level:$('#tv').value,src}));toast('Pengamatan disimpan.')};
+ const rd=$('#resetDemo');if(rd)rd.onclick=()=>{if(rd.dataset.sure){S=JSON.parse(JSON.stringify(DEF));save();toast('Data demo diatur ulang.');render()}else{rd.dataset.sure=1;rd.textContent='Tekan lagi untuk memastikan'}};
+ bindCopy()}
+
+function notFound(){return `<section class="band"><div class="wrap"><h1>Halaman tidak ditemukan</h1><p><a href="#beranda">Kembali ke beranda</a></p></div></section>`}
+
+/* ---------- router ---------- */
+const NAVMAP={beranda:'beranda',jadwal:'jadwal',trayek:'jadwal',peta:'peta',halte:'halte',info:'info',papan:'info',shelter:'info',qr:'info',tentang:'tentang',bantuan:'bantuan',masukan:'bantuan',privasi:'bantuan'};
+let lastPage='';
+function render(){let h=(location.hash||'#beranda').slice(1)||'beranda';let html,bind=()=>{};
+ if(/^trayek-/.test(h)){const id=h.slice(7);html=routePage(id);bind=()=>bindRoute(id)}
+ else if(/^bay-\d$/.test(h)){bay=+h.slice(4);html=PAGES.shelter();bind=bindShelter}
+ else if(PAGES[h]){html=PAGES[h]();bind={jadwal:bindJadwal,beranda:bindSearch,peta:bindMap,halte:bindHalte,papan:bindPapan,shelter:bindShelter,qr:bindQR,info:bindInfo,bantuan:bindFb,masukan:bindFb,sopir:bindSopir,admin:bindAdmin}[h]||(()=>{})}
+ else html=notFound();
+ const m=$('#main');const sy=h===lastPage?scrollY:0;m.innerHTML=html;try{bind()}catch(e){console.error(e)}
+ $$('.menu a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(NAVMAP[h.split('-')[0]]||h)?'page':'false'));
+ if(h!==lastPage){scrollTo(0,0);m.focus({preventScroll:true})}else scrollTo(0,sy);lastPage=h;
+ $('#menu').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded','false');tick()}
+function tick(){const d=wib();const c=hm(d.getUTCHours()*60+d.getUTCMinutes())+'.'+String(d.getUTCSeconds()).padStart(2,'0')+' WIB';$$('[data-clock]').forEach(e=>e.textContent=c);
+ const all=day(today).trips;$$('[data-cd]').forEach(e=>{const t=all.find(x=>x.id===e.dataset.cd);if(t)e.textContent=cdText(t)})}
+let lastBoard=0;
+setInterval(()=>{tick();checkSubs();const h=location.hash;if(h==='#papan'&&Date.now()-lastBoard>30000){lastBoard=Date.now();const b=$('#board');if(b)b.innerHTML=boardHTML()}},1000);
+addEventListener('hashchange',render);
+addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)||S;cache={};render()}catch(x){}}});
+$('#menuBtn').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#menuBtn').setAttribute('aria-expanded',o)};
+const ld=$('#lowdata');ld.checked=P.lowdata;document.body.classList.toggle('lowdata',P.lowdata);ld.onchange=()=>{P.lowdata=ld.checked;saveP();document.body.classList.toggle('lowdata',P.lowdata)};
+$('#cacheInfo').textContent='Data jadwal tersimpan di perangkat ini: '+fmtTime(S.savedAt)+'.';
+render();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="if(location.hash==='#qr')dispatchEvent(new HashChangeEvent('hashchange'))"></script>
+</body>
+</html>
